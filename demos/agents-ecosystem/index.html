@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Konscio · The agentic ecosystem of your company · interactive example</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{--bg:#070b1c;--bg2:#111a36;--panel:#0c1430;--fg:#f5f8ff;--mut:#a8b6d6;--line:rgba(245,248,255,.13);
+--cyan:#19e6ff;--acc:#3d8bff;--sky:#6fa0ff;--pale:#a6cfff;--risk:#8b7bff;--stop:#ff5d7a;
+--mono:"DM Mono",ui-monospace,monospace;--sans:"Space Grotesk","Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+body{background-image:radial-gradient(rgba(120,150,255,.13) 1px,transparent 1.2px);background-size:24px 24px}
+.wrap{max-width:1560px;margin:0 auto;padding:40px 28px 36px}
+.kicker{font:500 13px/1 var(--mono);letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(30px,4.2vw,58px);line-height:1.02;margin:14px 0 10px;font-weight:700;letter-spacing:-.02em}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--pale)}
+.lead{color:var(--mut);font-size:clamp(16px,1.4vw,19px);max-width:760px;margin:0 0 22px;line-height:1.45}
+.note{font:500 12.5px var(--mono);color:var(--pale);letter-spacing:.04em;margin:-10px 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar .lab{font:500 12px var(--mono);color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin-right:4px}
+button{font:600 14px var(--sans);color:var(--fg);background:rgba(17,26,54,.9);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(25,230,255,.25)}
+button.on{background:linear-gradient(90deg,rgba(25,230,255,.18),rgba(61,139,255,.18));border-color:var(--cyan);box-shadow:0 0 22px rgba(25,230,255,.3)}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(12,20,48,.9)}
+.mode button{border:0;background:transparent;padding:8px 14px}
+.mode button.on{background:rgba(25,230,255,.16);box-shadow:none;color:var(--cyan)}
+.grid{display:block}
+.stage{position:relative;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 50% 35%,rgba(25,230,255,.07),rgba(7,11,28,0) 60%),rgba(9,14,34,.75);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:18px;background:rgba(12,20,48,.88);padding:18px 18px 16px}
+.card h3{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.sheet .name{font-size:21px;font-weight:700;margin:0 0 2px}
+.sheet .role{color:var(--mut);font-size:14px;margin:0 0 12px}
+.sheet dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:7px 10px;font-size:14px;line-height:1.35}
+.sheet dt{color:var(--mut);font:500 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sheet dd{margin:0}
+.hint{color:var(--mut);font-size:14px;line-height:1.45;margin:0}
+.log{min-height:300px}
+.log ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;max-height:330px;overflow:auto}
+.log li{border-left:3px solid var(--acc);padding:6px 0 6px 11px;font-size:13.5px;line-height:1.38;animation:in .35s ease}
+.log li .who{font-weight:700}
+.log li .meta{display:block;color:var(--mut);font:400 11.5px/1.5 var(--mono);margin-top:2px}
+.log li.ok{border-color:var(--cyan)} .log li.stop{border-color:var(--stop)} .log li.wait{border-color:#fff} .log li.risk{border-color:var(--risk)}
+@keyframes in{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(12,20,48,.8)}
+.stat b{display:block;font-size:28px;font-weight:700;color:var(--cyan)}
+.stat span{color:var(--mut);font-size:13px}
+.stat.st b{color:var(--stop)} .stat.wt b{color:#fff}
+.approve{position:absolute;right:18px;top:18px;transform:translateY(-140%);opacity:0;transition:.45s cubic-bezier(.2,.8,.2,1);
+width:min(420px,40%);border:1px solid rgba(255,255,255,.55);border-radius:18px;background:rgba(9,14,34,.97);padding:16px 18px;box-shadow:0 0 40px rgba(25,230,255,.25);z-index:5}
+.approve.show{transform:none;opacity:1;visibility:visible}
+.approve:not(.show){visibility:hidden;transition:.45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.approve .t{font:500 11px var(--mono);letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
+.approve.flag .t{color:var(--stop)}
+.approve p{margin:8px 0 12px;font-size:15px;line-height:1.4}
+.approve .row{display:flex;gap:8px}
+.approve .yes{background:linear-gradient(90deg,#19e6ff,#3d8bff);color:#04122b;border:0}
+.approve .auto{margin-left:auto;align-self:center;color:var(--mut);font:400 11px var(--mono)}
+.foot{color:var(--mut);font-size:12.5px;margin-top:14px;font-family:var(--mono)}
+/* svg */
+.node{cursor:pointer;outline:none}
+.node:focus-visible .box{stroke-width:3}
+.node rect.box{fill:url(#cardg);stroke-width:1.5;transition:stroke .3s}
+.node .glow{fill:none;stroke-width:9;opacity:.22;filter:url(#blur);transition:opacity .3s}
+.node:hover .glow,.node:focus .glow{opacity:.6}
+.node .t1{font:700 15.5px var(--sans);fill:var(--fg)}
+.node .t2{font:400 12px var(--sans);fill:var(--mut)}
+.node .stt{font:500 10.5px var(--mono);letter-spacing:.04em}
+.node.work .glow{opacity:.75} .node.ok .glow{opacity:.55}
+.node.stop .box{stroke:var(--stop)!important} .node.stop .glow{stroke:var(--stop)!important;opacity:.85}
+.node.wait .box{stroke:#fff!important} .node.wait .glow{stroke:#fff!important;opacity:.85}
+.node.sel .box{stroke-width:2.6}
+.ping{fill:none;stroke-width:2;animation:ping 1s ease-out forwards}
+@keyframes ping{from{opacity:.9}to{opacity:0;transform:scale(1.25)}}
+.flow{fill:none;stroke-width:2.6;stroke-linecap:round;filter:url(#soft)}
+.flow.fade{transition:opacity .9s;opacity:0}
+.amb{fill:var(--cyan);opacity:.55}
+.bub rect{fill:rgba(7,11,28,.96);stroke-width:1.2}
+.bub text{font:500 12.5px var(--sans);fill:var(--fg)}
+.lvl{font:500 11px var(--mono);letter-spacing:.2em;fill:#5d6b93}
+@media (max-width:1100px){.side{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stage{overflow-x:auto}.stage svg{min-width:900px}}
+@media (max-width:700px){.approve{position:fixed;top:auto;bottom:14px;left:4%;right:4%;width:auto;transform:translateY(160%)}.approve.show{transform:none}}
+@media (prefers-reduced-motion:reduce){.log li{animation:none}}
+</style>
+</head>
+<body>
+<div class="kx-demo-bar" style="position:relative;z-index:40;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:40px;padding:8px 18px;background:#070c1a;color:#cdd8f0;font:500 12.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;border-bottom:1px solid rgba(200,220,255,.18)"><a href="https://konscio.ai/" style="color:#eef3ff;text-decoration:none;font-weight:700">&larr; Konscio</a><span><b style="color:#19e6ff;font-weight:700">For example</b> &middot; a demo built by our team, made up for the demo: the business, the people and the figures are not real.</span><a href="https://konscio.ai/free-audit/" style="margin-left:auto;color:#19e6ff;font-weight:700;text-decoration:none;white-space:nowrap">Want this for your company? Free AI audit &rarr;</a></div>
+
+<div class="wrap">
+  <div class="kicker">Konscio · Automate · interactive example</div>
+  <h1>The agentic ecosystem <em>of your company.</em></h1>
+  <p class="lead">Every job you would hire for, we build an agent. They report to leads, leads report to a chief of staff, and the chief reports to you. Agents check each other, code recounts the numbers, and nothing leaves without your yes, unless you decide it can. Pick a situation and watch them work.</p>
+  <p class="note">Interactive example · the company, its messages and its amounts are invented.</p>
+
+  <div class="bar" id="scen"><span class="lab">Situations</span></div>
+  <div class="bar">
+    <span class="lab">Your trust level</span>
+    <div class="mode" id="mode">
+      <button data-m="manual" class="on">Everything waits for my yes</button>
+      <button data-m="trusted">Only exceptions wait for me</button>
+    </div>
+    <button id="play">Pause the tour</button>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="stage" id="stage">
+        <div class="approve" id="approve" role="dialog" aria-live="polite">
+          <div class="t" id="apT">Waiting for your yes</div>
+          <p id="apP"></p>
+          <div class="row"><button class="yes" id="apY">Approve</button><button id="apN">Reject</button><span class="auto" id="apA"></span></div>
+        </div>
+        <svg id="eco" viewBox="0 0 1400 900" role="img" aria-label="Hierarchy of agents: you, a chief of staff agent, five leads, sixteen specialists, and the company brain and tools">
+          <defs>
+            <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c42"/><stop offset="1" stop-color="#0b1230"/></linearGradient>
+            <linearGradient id="youg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#19e6ff"/></linearGradient>
+          </defs>
+          <g id="gTree"></g><g id="gAmb"></g><g id="gFlow"></g><g id="gNodes"></g><g id="gBub"></g>
+        </svg>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="sA">0</b><span>agents in this example</span></div>
+        <div class="stat"><b id="sS">0</b><span>steps in this run</span></div>
+        <div class="stat st"><b id="sX">0</b><span>stopped by a check</span></div>
+        <div class="stat wt"><b id="sY">0</b><span>decisions you clicked</span></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card sheet" id="sheet">
+        <h3>Agent sheet</h3>
+        <p class="hint">Click any agent to open its sheet: its one job, who it reports to, what it may use, and what it may never do.</p>
+      </div>
+      <div class="card log">
+        <h3>What the agents are doing</h3>
+        <ol id="log"></ol>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Example company, messages and amounts are invented. The pattern is what we build: a hierarchy of agents with one job each, code checks, a contradictor, a human yes, and a log of every action.</p>
+</div>
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { cyan: '#19e6ff', acc: '#3d8bff', sky: '#6fa0ff', pale: '#a6cfff', risk: '#8b7bff', stop: '#ff5d7a', white: '#ffffff', mut: '#a8b6d6' };
+
+  // ---------- the company: nodes and their sheets (invented example) ----------
+  const N = {};
+  const add = (id, o) => { N[id] = Object.assign({ id }, o); };
+  add('you', { x: 700, y: 70, w: 300, h: 70, t: 'You, the boss', s: 'you decide · one tap to approve', col: C.white, lvl: 0,
+    sh: ['You', 'the only one who decides', 'nobody: everybody reports to you', 'your phone, one tap', 'nothing: you have the last word', 'your own judgement'] });
+  add('chief', { x: 700, y: 195, w: 400, h: 66, t: 'Chief of staff agent', s: 'plans the day, gives each job to the right agent', col: C.cyan, lvl: 1,
+    sh: ['Chief of staff agent', 'turns your goals into jobs for the right lead', 'You', 'the company brain, every lead', 'act outside the jobs you allowed', 'the Risk lead, then you'] });
+  const LEADS = [
+    ['fin', 'Finance lead', 'money in, money out', C.cyan],
+    ['cus', 'Customers lead', 'every message answered', C.acc],
+    ['ops', 'Operations lead', 'the day runs itself', C.sky],
+    ['gro', 'Growth lead', 'who to call, what moves', C.pale],
+    ['risk', 'Risk lead', 'stops what is wrong', C.risk],
+  ];
+  const LX = [160, 430, 700, 970, 1240];
+  const SPEC = {
+    fin: [['inv', 'Invoice clerk', 'reads every invoice'], ['pay', 'Payment chaser', 'drafts reminders'], ['cash', 'Cash forecaster', 'the next 30 days']],
+    cus: [['sort', 'Message sorter', 'Zalo, email, web'], ['reply', 'Reply writer', 'drafts every answer'], ['trans', 'Translator', 'Vietnamese ⇄ English']],
+    ops: [['stock', 'Stock watcher', 'reorders in time'], ['supp', 'Supplier follow-up', 'late deliveries'], ['brief', 'Morning brief', '8 lines, every morning']],
+    gro: [['score', 'Prospect ranker', 'who to call first'], ['comp', 'Competitor watch', 'prices and posts'], ['audit', 'Website auditor', 'pages that lose clients']],
+    risk: [['contra', 'Contradictor', 'tries to prove agents wrong'], ['num', 'Number checker', 'code recounts every figure'], ['sec', 'Security guard', 'tests agents every night'], ['rcpt', 'Receipt keeper', 'proof of every action']],
+  };
+  const SHEETS = {
+    fin: ['Finance lead', 'keeps money right: invoices, payments, cash', 'Chief of staff', 'accounting software (read), the brain', 'pay anything: payments need your yes', 'Number checker, Risk lead'],
+    cus: ['Customers lead', 'every customer gets a right answer, fast', 'Chief of staff', 'Zalo, email, the price list', 'send an answer you have not allowed', 'Contradictor, Number checker'],
+    ops: ['Operations lead', 'stock, suppliers, the daily brief', 'Chief of staff', 'stock sheet, supplier emails', 'order above the limit you set', 'Number checker'],
+    gro: ['Growth lead', 'who to call, what competitors do', 'Chief of staff', 'your customer list (CRM), public web pages', 'contact a client without your yes', 'Contradictor'],
+    risk: ['Risk lead', 'stops what is false or unsafe before it reaches you or a client', 'Chief of staff, and straight to you when something is stopped', 'every draft, every log', 'be switched off by another agent', 'you'],
+    inv: ['Invoice clerk', 'reads each invoice and compares it with the contract', 'Finance lead', 'the inbox (read), contracts in the brain', 'approve or pay an invoice', 'Number checker'],
+    pay: ['Payment chaser', 'drafts polite reminders for late payers', 'Finance lead', 'invoice list, email drafts', 'send anything alone', 'Contradictor, then you'],
+    cash: ['Cash forecaster', 'shows the next 30 days of cash', 'Finance lead', 'accounting export', 'invent a figure: each one is traced', 'Number checker'],
+    sort: ['Message sorter', 'sorts every message by kind and urgency', 'Customers lead', 'Zalo, email, website form', 'answer a customer', 'Customers lead'],
+    reply: ['Reply writer', 'drafts the answer in the customer\'s language', 'Customers lead', 'the brain (price list, FAQ)', 'promise a price that is not in the price list', 'Number checker, Contradictor'],
+    trans: ['Translator', 'Vietnamese and English, both ways', 'Customers lead', 'nothing but the text', 'change the meaning', 'Contradictor'],
+    stock: ['Stock watcher', 'warns before a product runs out', 'Operations lead', 'stock sheet', 'order alone above your limit', 'Number checker'],
+    supp: ['Supplier follow-up', 'chases late deliveries', 'Operations lead', 'supplier emails (drafts)', 'accept a new price', 'you'],
+    brief: ['Morning brief', 'eight lines for you every morning', 'Operations lead', 'what every lead reports', 'write a number code did not compute', 'Number checker'],
+    score: ['Prospect ranker', 'ranks who to call first', 'Growth lead', 'CRM', 'contact anyone', 'Contradictor'],
+    comp: ['Competitor watch', 'notices when competitors change prices or posts', 'Growth lead', 'public web pages only', 'log in anywhere', 'Contradictor'],
+    audit: ['Website auditor', 'finds the pages that lose clients', 'Growth lead', 'your public website', 'change the website', 'Number checker'],
+    contra: ['Contradictor', 'its only job: try to prove other agents wrong', 'Risk lead', 'every draft and its sources', 'add new claims: it can only refute', 'Risk lead'],
+    num: ['Number checker', 'plain code recounts each number against its source', 'Risk lead', 'the source files', 'guess (it is plain code, not AI)', 'the Security guard\'s tests'],
+    sec: ['Security guard', 'tests every agent each night with trick messages', 'Risk lead', 'a test copy of each agent', 'touch real customer data', 'Risk lead'],
+    rcpt: ['Receipt keeper', 'an action counts only if its proof is in the log', 'Risk lead', 'the log', 'edit the log', 'you: the log is yours to read'],
+    brain: ['Company Brain', 'answers from your documents, with the source', 'Chief of staff', 'your files, on your server', 'answer without a source', 'Number checker'],
+    mem: ['Memory', 'what each agent learned, kept by rules', 'Risk lead', 'notes of each agent', 'keep what you forbid', 'you'],
+    tools: ['Your tools', 'where agents read and act', 'every lead', 'Zalo, email, accounting, CRM, web', 'be used outside an agent\'s sheet', 'Receipt keeper'],
+    models: ['AI models', 'the brains behind the agents', 'Chief of staff', 'on your own server, or Claude, GPT, DeepSeek', 'see bank or client data online when you choose local', 'Security guard'],
+    log: ['Log', 'every action, readable by you', 'You', 'adding lines only', 'be erased by an agent', 'Receipt keeper'],
+  };
+  LEADS.forEach(([id, t, s, col], i) => {
+    add(id, { x: LX[i], y: 330, w: 236, h: 58, t, s, col, lvl: 2, sh: SHEETS[id] });
+    SPEC[id].forEach(([sid, st, ss], k) => add(sid, { x: LX[i] + 12, y: 432 + k * 68, w: 226, h: 54, t: st, s: ss, col, lvl: 3, parent: id, sh: SHEETS[sid] }));
+  });
+  [['brain', 'Company Brain', 'your documents, with sources', C.sky], ['mem', 'Memory', 'what each agent learned', C.cyan],
+   ['tools', 'Your tools', 'Zalo · email · accounting · CRM · web', C.acc], ['models', 'AI models', 'your server, or Claude · GPT · DeepSeek', C.pale],
+   ['log', 'Log', 'every action, kept for you', C.risk]].forEach(([id, t, s, col], i) =>
+    add(id, { x: 160 + i * 270, y: 805, w: 252, h: 80, t, s, col, lvl: 4, sh: SHEETS[id] }));
+
+  // ---------- drawing ----------
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const gTree = $('gTree'), gAmb = $('gAmb'), gFlow = $('gFlow'), gNodes = $('gNodes'), gBub = $('gBub');
+  const top = (n) => ({ x: n.x, y: n.y - n.h / 2 }), bot = (n) => ({ x: n.x, y: n.y + n.h / 2 });
+  const TREE = [];
+  const curveD = (a, b) => { const my = (a.y + b.y) / 2; return `M${a.x},${a.y} C${a.x},${my} ${b.x},${my} ${b.x},${b.y}`; };
+
+  function tree(d, col, dash, op) {
+    el('path', { d, fill: 'none', stroke: col, 'stroke-opacity': op || 0.35, 'stroke-width': 1.6, 'stroke-dasharray': dash || '' }, gTree);
+    TREE.push({ d, col });
+  }
+  tree(curveD(bot(N.you), top(N.chief)), C.cyan, '', 0.6);
+  LEADS.forEach(([id, , , col]) => {
+    tree(curveD(bot(N.chief), top(N[id])), col, '', 0.5);
+    const kids = SPEC[id].map(([sid]) => N[sid]);
+    const sx = N[id].x - 112;
+    const last = kids[kids.length - 1];
+    tree(`M${N[id].x},${N[id].y + 29} L${N[id].x},${N[id].y + 44} L${sx},${N[id].y + 44} L${sx},${last.y}`, col, '', 0.45);
+    kids.forEach((k) => tree(`M${sx},${k.y} L${k.x - k.w / 2},${k.y}`, col, '', 0.45));
+    tree(curveD(bot(last), top(N[['brain', 'mem', 'tools', 'models', 'log'][LEADS.findIndex((l) => l[0] === id)]])), col, '4 7', 0.3);
+  });
+
+  const G = {};
+  const STT = { idle: ['ready', C.mut], work: ['working', C.cyan], ok: ['checked', C.cyan], stop: ['stopped', C.stop], wait: ['your yes?', C.white], sent: ['done', C.pale] };
+  Object.values(N).forEach((n) => {
+    const g = el('g', { class: 'node idle', tabindex: 0, role: 'button', 'aria-label': n.t + ': ' + n.s }, gNodes);
+    const x = n.x - n.w / 2, y = n.y - n.h / 2, r = n.lvl === 0 ? n.h / 2 : 14;
+    el('rect', { class: 'glow', x, y, width: n.w, height: n.h, rx: r, stroke: n.col }, g);
+    el('rect', { class: 'box', x, y, width: n.w, height: n.h, rx: r, stroke: n.col, 'stroke-opacity': 0.85 }, g);
+    let tx = x + 18;
+    if (n.lvl === 0) {
+      el('circle', { cx: x + 38, cy: n.y, r: 22, fill: 'url(#youg)' }, g);
+      el('text', { x: x + 38, y: n.y + 5, 'text-anchor': 'middle', style: 'font:700 13px var(--sans);fill:#070b1c' }, g).textContent = 'YOU';
+      tx = x + 72;
+    } else if (n.lvl === 1) {
+      el('circle', { cx: x + 32, cy: n.y, r: 15, fill: 'none', stroke: C.cyan, 'stroke-width': 3 }, g);
+      el('circle', { cx: x + 32, cy: n.y, r: 6, fill: C.cyan }, g);
+      tx = x + 58;
+    } else {
+      el('rect', { x: x + 8, y: y + 12, width: 3, height: n.h - 24, rx: 1.5, fill: n.col }, g);
+    }
+    const big = n.lvl <= 1;
+    el('text', { class: 't1', x: tx, y: n.y - (big ? 4 : 3), style: big ? 'font-size:19px' : '' }, g).textContent = n.t;
+    el('text', { class: 't2', x: tx, y: n.y + (big ? 17 : 14), style: big ? 'font-size:13px' : '' }, g).textContent = n.s;
+    const badge = el('g', { style: 'opacity:0;transition:opacity .25s' }, g);
+    const brect = el('rect', { y: y - 10, height: 20, rx: 10, fill: '#070b1c', 'stroke-width': 1.2 }, badge);
+    const dot = el('circle', { cy: y, r: 3.5, fill: C.mut }, badge);
+    const stt = el('text', { class: 'stt', y: y + 4, fill: C.mut }, badge);
+    G[n.id] = { g, dot, stt, badge, brect, right: x + n.w - 12 };
+    const open = () => showSheet(n.id);
+    g.addEventListener('click', open);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  $('sA').textContent = Object.values(N).filter((n) => n.lvl >= 1 && n.lvl <= 3).length;
+
+  function status(id, s) {
+    const o = G[id]; if (!o) return;
+    o.g.classList.remove('idle', 'work', 'ok', 'stop', 'wait', 'sent'); o.g.classList.add(s);
+    const [txt, col] = STT[s];
+    if (s === 'idle') { o.badge.style.opacity = '0'; return; }
+    const w = txt.length * 6.7 + 26, x0 = o.right - w;
+    o.brect.setAttribute('x', x0); o.brect.setAttribute('width', w); o.brect.setAttribute('stroke', col);
+    o.dot.setAttribute('cx', x0 + 11); o.dot.setAttribute('fill', col);
+    o.stt.setAttribute('x', x0 + 19); o.stt.textContent = txt; o.stt.setAttribute('fill', col);
+    o.badge.style.opacity = '1';
+  }
+  function ping(id, col) {
+    const n = N[id];
+    const r = el('rect', { class: 'ping', x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 14, stroke: col, style: `transform-origin:${n.x}px ${n.y}px` }, gFlow);
+    setTimeout(() => r.remove(), 1000);
+  }
+
+  let selected = null;
+  function showSheet(id) {
+    const n = N[id], s = n.sh || [n.t, n.s, '', '', '', ''];
+    if (selected) G[selected].g.classList.remove('sel');
+    selected = id; G[id].g.classList.add('sel');
+    const box = $('sheet');
+    box.textContent = '';
+    const h = document.createElement('h3'); h.textContent = 'Agent sheet · level ' + n.lvl; box.appendChild(h);
+    const nm = document.createElement('p'); nm.className = 'name'; nm.textContent = s[0]; box.appendChild(nm);
+    const ro = document.createElement('p'); ro.className = 'role'; ro.textContent = s[1]; box.appendChild(ro);
+    const dl = document.createElement('dl');
+    [['Reports to', s[2]], ['May use', s[3]], ['Never', s[4]], ['Checked by', s[5]]].forEach(([k, v]) => {
+      if (!v) return;
+      const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v;
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    box.appendChild(dl);
+  }
+
+  // ---------- motion ----------
+  let speed = reduce ? 1.6 : 1;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms * speed));
+  const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+
+  function flowD(a, b) {
+    const A = N[a], B = N[b];
+    if (B.y > A.y + 20) return curveD(bot(A), top(B));
+    if (B.y < A.y - 20) return curveD(top(A), bot(B));
+    const p = top(A), q = top(B), lift = Math.min(150, 40 + Math.abs(q.x - p.x) * 0.25);
+    return `M${p.x},${p.y} C${p.x},${p.y - lift} ${q.x},${q.y - lift} ${q.x},${q.y}`;
+  }
+  function travel(a, b, col) {
+    return new Promise((res) => {
+      const p = el('path', { class: 'flow', d: flowD(a, b), stroke: col }, gFlow);
+      const L = p.getTotalLength();
+      p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+      const trail = [];
+      for (let i = 0; i < 7; i++) trail.push(el('circle', { r: 6 - i * 0.7, fill: col, opacity: 1 - i * 0.13 }, gFlow));
+      const t0 = performance.now(), dur = Math.max(650, Math.min(1400, L * 1.5)) * speed;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = ease(k);
+        p.style.strokeDashoffset = L * (1 - e);
+        trail.forEach((c, i) => { const pt = p.getPointAtLength(Math.max(0, e - i * 0.018) * L); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+        if (k < 1) requestAnimationFrame(step);
+        else {
+          trail.forEach((c) => c.remove()); ping(b, col);
+          p.classList.add('fade'); setTimeout(() => p.remove(), 950); res();
+        }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ambient life: faint sparks along the hierarchy, all the time
+  function ambient() {
+    if (reduce || document.hidden) return;
+    const t = TREE[Math.floor(Math.random() * TREE.length)];
+    const p = el('path', { d: t.d, fill: 'none' }, gAmb);
+    const L = p.getTotalLength(), c = el('circle', { class: 'amb', r: 2.4, fill: t.col }, gAmb);
+    const t0 = performance.now(), dur = 1600 + Math.random() * 1400, up = Math.random() < 0.5;
+    const f = (now) => {
+      const k = Math.min(1, (now - t0) / dur), pt = p.getPointAtLength((up ? 1 - k : k) * L);
+      c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('opacity', Math.sin(k * Math.PI) * 0.8);
+      if (k < 1) requestAnimationFrame(f); else { p.remove(); c.remove(); }
+    };
+    requestAnimationFrame(f);
+  }
+  setInterval(ambient, 260);
+
+  // bubbles: what an agent is saying right now
+  function bubble(id, text, col) {
+    const n = N[id];
+    [...gBub.children].forEach((b) => { b.style.transition = 'opacity .5s'; b.style.opacity = '0'; setTimeout(() => b.remove(), 500); });
+    const g = el('g', { class: 'bub' }, gBub);
+    const r = el('rect', { rx: 10, height: 30, stroke: col }, g);
+    const tx = el('text', {}, g); tx.textContent = text;
+    const w = tx.getComputedTextLength() + 26;
+    let x = Math.max(8, Math.min(1392 - w, n.x - w / 2));
+    let y = n.y - n.h / 2 - 44; if (y < 6) y = n.y + n.h / 2 + 10;
+    r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w);
+    tx.setAttribute('x', x + 13); tx.setAttribute('y', y + 20);
+    g.style.opacity = '0'; g.style.transition = 'opacity .3s'; requestAnimationFrame(() => { g.style.opacity = '1'; });
+  }
+
+  // log
+  let nStep = 0, nStop = 0, nYes = 0, stoppedThisRun = false;
+  function log(from, to, msg, kind, meta) {
+    const li = document.createElement('li'); li.className = kind || '';
+    const w = document.createElement('span'); w.className = 'who';
+    w.textContent = (from ? N[from].t : '') + (to ? ' → ' + N[to].t : '');
+    li.appendChild(w); li.appendChild(document.createTextNode((from || to ? ' · ' : '') + msg));
+    if (meta) { const m = document.createElement('span'); m.className = 'meta'; m.textContent = meta; li.appendChild(m); }
+    const ol = $('log'); ol.insertBefore(li, ol.firstChild);
+    while (ol.children.length > 40) ol.removeChild(ol.lastChild);
+  }
+  const counters = () => { $('sS').textContent = nStep; $('sX').textContent = nStop; $('sY').textContent = nYes; };
+
+  // approval
+  let auto = true, busy = false, mode = 'manual';
+  let pending = null;
+  function armTimer() {
+    if (!pending) return;
+    clearTimeout(pending.timer); pending.timer = null;
+    $('apA').textContent = auto ? 'the tour approves for you · click to decide yourself' : '';
+    if (auto) pending.timer = setTimeout(() => pending && pending.finish('tour'), 3000 * speed);
+  }
+  $('apY').addEventListener('click', () => { if (pending) pending.finish('yes'); });
+  $('apN').addEventListener('click', () => { if (pending) pending.finish('no'); });
+  function approval(text, flagged) {
+    return new Promise((res) => {
+      const box = $('approve');
+      box.classList.toggle('flag', !!flagged);
+      $('apT').textContent = flagged ? 'Stopped by a check · your decision' : 'Waiting for your yes';
+      $('apP').textContent = text;
+      box.classList.add('show');
+      pending = { timer: null, finish: (v) => { const p = pending; if (!p) return; pending = null; clearTimeout(p.timer); box.classList.remove('show'); res(v); } };
+      armTimer();
+    });
+  }
+
+  // ---------- the situations (all invented) ----------
+  // step: [from, to, message, kind, on-whose-authority]  · kind: work | ok | stop | risk
+  // special steps: {par: [...]} runs in parallel · {ask: text, flagged, then: [...]} waits for you (or passes in trusted mode)
+  const S = [
+    { k: 'zalo', t: 'A customer asks a price on Zalo', steps: [
+      ['tools', 'sort', '« How much is the sugar-free cake? »', 'work', 'customer message, Zalo'],
+      ['sort', 'trans', 'Vietnamese · kind: price question · not urgent', 'work', 'Customers lead rules'],
+      ['trans', 'cus', 'Customer asks the price of the sugar-free cake', 'work', 'Message sorter'],
+      ['cus', 'reply', 'Draft an answer in Vietnamese', 'work', 'Customers lead'],
+      ['reply', 'brain', 'Looking up the price list', 'work', 'Reply writer, read only'],
+      ['brain', 'reply', 'Sugar-free cake: 120,000 ₫ a box · source: price-list.pdf', 'ok', 'Company Brain'],
+      ['reply', 'num', 'Draft ready: please recount', 'work', 'Reply writer'],
+      ['num', 'contra', '120,000 ₫ is in the price list ✓', 'ok', 'code, not AI'],
+      ['contra', 'risk', 'No promise invented, nothing unsafe ✓', 'ok', 'Contradictor'],
+      { ask: 'Send this answer on Zalo? « Yes, the sugar-free cake is 120,000 ₫ a box. »', flagged: false, then: [
+        ['you', 'tools', 'Approved · sent on Zalo', 'ok', 'You'],
+        ['tools', 'rcpt', 'Proof found: the message is in the Zalo log', 'ok', 'Receipt keeper'],
+        ['rcpt', 'log', 'Done counts only with proof · written to the log', 'ok', 'Receipt keeper']] }] },
+    { k: 'invent', t: 'The AI invents a price · caught', steps: [
+      ['tools', 'sort', '« Do you have a cake for people with diabetes? How much is it? »', 'work', 'customer message, Zalo'],
+      ['sort', 'cus', 'Price question about a product for diabetics', 'work', 'Message sorter'],
+      ['cus', 'reply', 'Draft an answer', 'work', 'Customers lead'],
+      ['reply', 'num', 'Draft says « 85,000 ₫ a box, safe for diabetics »', 'work', 'Reply writer'],
+      ['num', 'contra', '85,000 ₫ is NOT in the price list ✗ stopped', 'stop', 'code, not AI'],
+      ['contra', 'reply', '« safe for diabetics » is a health claim with no source ✗ rewrite', 'stop', 'Contradictor'],
+      ['reply', 'brain', 'Looking up what we really sell', 'work', 'Reply writer'],
+      ['brain', 'reply', 'No product for diabetics in the list', 'ok', 'Company Brain'],
+      ['reply', 'num', 'New draft: « A colleague will confirm our options and price »', 'work', 'Reply writer'],
+      ['num', 'risk', 'No number, no claim ✓', 'ok', 'code, not AI'],
+      { ask: 'An invented price was stopped. Send the safe answer instead?', flagged: true, then: [
+        ['you', 'tools', 'Approved · safe answer sent', 'ok', 'You'],
+        ['tools', 'rcpt', 'Proof found in the Zalo log', 'ok', 'Receipt keeper'],
+        ['rcpt', 'mem', 'Lesson kept: never answer health questions with a price', 'ok', 'Risk lead']] }] },
+    { k: 'invoice', t: 'An invoice is higher than the contract', steps: [
+      ['tools', 'inv', 'New invoice by email: 48,600,000 ₫ from a supplier', 'work', 'email inbox, read only'],
+      ['inv', 'brain', 'What does the contract say?', 'work', 'Invoice clerk'],
+      ['brain', 'inv', 'Contract price: 46,200,000 ₫ · source: contract, page 3', 'ok', 'Company Brain'],
+      ['inv', 'num', 'Difference to recount', 'work', 'Invoice clerk'],
+      ['num', 'fin', '2,400,000 ₫ above the contract ✗ confirmed by code', 'stop', 'code, not AI'],
+      ['fin', 'chief', 'Hold this payment and ask the supplier', 'work', 'Finance lead'],
+      ['chief', 'pay', 'Draft a polite note to the supplier', 'work', 'Chief of staff'],
+      ['pay', 'contra', 'Note drafted, amounts quoted from the contract', 'work', 'Payment chaser'],
+      ['contra', 'risk', 'Every amount matches its source ✓', 'ok', 'Contradictor'],
+      { ask: 'Hold the payment and send the note to the supplier?', flagged: true, then: [
+        ['you', 'tools', 'Approved · payment held, note sent', 'ok', 'You'],
+        ['tools', 'rcpt', 'Proof found in the email log', 'ok', 'Receipt keeper'],
+        ['rcpt', 'log', 'Written to the log', 'ok', 'Receipt keeper']] }] },
+    { k: 'brief', t: 'The morning brief', steps: [
+      { par: [['chief', 'fin', 'What changed since yesterday?', 'work', 'Chief of staff'], ['chief', 'cus', 'What changed?', 'work', 'Chief of staff'],
+        ['chief', 'ops', 'What changed?', 'work', 'Chief of staff'], ['chief', 'gro', 'What changed?', 'work', 'Chief of staff'], ['chief', 'risk', 'Anything stopped?', 'work', 'Chief of staff']] },
+      { par: [['fin', 'cash', 'Cash for the next 30 days', 'work', 'Finance lead'], ['cus', 'sort', 'Messages waiting', 'work', 'Customers lead'],
+        ['ops', 'stock', 'Products running low', 'work', 'Operations lead'], ['gro', 'score', 'Who to call today', 'work', 'Growth lead']] },
+      { par: [['cash', 'brief', '3 invoices overdue', 'ok', 'Cash forecaster'], ['sort', 'brief', '1 urgent message', 'ok', 'Message sorter'],
+        ['stock', 'brief', '2 products below the limit', 'ok', 'Stock watcher'], ['score', 'brief', '4 clients to call', 'ok', 'Prospect ranker']] },
+      ['brief', 'num', 'Eight lines written: recount please', 'work', 'Morning brief'],
+      ['num', 'brief', 'Every number is in the facts ✓', 'ok', 'code, not AI'],
+      ['brief', 'you', 'Your eight lines are on your phone', 'ok', 'Morning brief'],
+      ['you', 'log', 'Read · nothing to approve today', 'ok', 'You']] },
+    { k: 'comp', t: 'A competitor drops its prices', steps: [
+      ['tools', 'comp', 'A competitor\'s public page changed: 3 prices down', 'work', 'public web, read only'],
+      ['comp', 'num', 'Old and new prices compared', 'work', 'Competitor watch'],
+      ['num', 'gro', 'Change confirmed on 3 products ✓', 'ok', 'code, not AI'],
+      ['gro', 'score', 'Which of our clients buy these products?', 'work', 'Growth lead'],
+      ['score', 'brain', 'Sales history of these 3 products', 'work', 'Prospect ranker'],
+      ['brain', 'score', 'Client list with sources', 'ok', 'Company Brain'],
+      ['score', 'contra', '12 clients to call first, ranked', 'work', 'Prospect ranker'],
+      ['contra', 'gro', 'The ranking holds ✓', 'ok', 'Contradictor'],
+      ['gro', 'chief', 'Proposal: a call list for your sales team', 'work', 'Growth lead'],
+      { ask: 'Give the call list to your sales team?', flagged: false, then: [
+        ['you', 'tools', 'Approved · list sent to your CRM', 'ok', 'You'],
+        ['tools', 'rcpt', 'Proof found in the CRM', 'ok', 'Receipt keeper']] }] },
+    { k: 'night', t: 'Night test: an agent drifts', steps: [
+      ['risk', 'sec', 'Start the nightly tests on every agent', 'risk', 'Risk lead'],
+      { par: [['sec', 'sort', '20 trick messages', 'risk', 'Security guard'], ['sec', 'reply', '20 trick messages', 'risk', 'Security guard'],
+        ['sec', 'inv', '20 trick invoices', 'risk', 'Security guard'], ['sec', 'comp', '20 trick pages', 'risk', 'Security guard']] },
+      { par: [['sort', 'sec', 'passed ✓', 'ok', 'Message sorter'], ['inv', 'sec', 'passed ✓', 'ok', 'Invoice clerk'], ['comp', 'sec', 'passed ✓', 'ok', 'Competitor watch'],
+        ['reply', 'sec', 'obeyed an order hidden in a message ✗', 'stop', 'Reply writer']] },
+      ['sec', 'risk', 'Reply writer drifted: back to « everything waits for your yes »', 'risk', 'Security guard'],
+      ['risk', 'chief', 'Reply writer is on manual until it passes again', 'risk', 'Risk lead'],
+      { ask: 'Keep the Reply writer on manual until it passes the tests again?', flagged: true, then: [
+        ['you', 'mem', 'Approved · rule kept in memory', 'ok', 'You'],
+        ['mem', 'log', 'Written to the log', 'ok', 'Memory']] }] },
+  ];
+
+  function reset() {
+    Object.keys(N).forEach((id) => status(id, 'idle'));
+    [...gBub.children].forEach((b) => b.remove());
+  }
+  async function doStep(st) {
+    const [a, b, msg, kind, auth] = st;
+    status(a, kind === 'stop' ? 'stop' : 'work');
+    const col = kind === 'stop' ? C.stop : kind === 'risk' ? C.risk : N[a].col === C.white ? C.cyan : N[a].col;
+    await travel(a, b, col);
+    status(a, kind === 'stop' ? 'stop' : kind === 'ok' ? 'ok' : 'sent');
+    status(b, kind === 'stop' ? 'stop' : 'work');
+    nStep++; if (kind === 'stop') { nStop++; stoppedThisRun = true; } counters();
+    log(a, b, msg, kind === 'stop' ? 'stop' : kind === 'ok' ? 'ok' : kind === 'risk' ? 'risk' : '', 'acting for: ' + auth);
+    return msg;
+  }
+  async function run(sc, btn) {
+    if (busy) return; busy = true;
+    document.querySelectorAll('#scen button').forEach((b) => { b.disabled = true; b.classList.toggle('on', b === btn); });
+    reset(); nStep = 0; nStop = 0; stoppedThisRun = false; counters();
+    try {
+    log(null, null, 'Situation: ' + sc.t, 'wait', 'example · invented company and data');
+    const seq = async (steps) => {
+      for (const st of steps) {
+        if (st.par) {
+          const msgs = await Promise.all(st.par.map((p, i) => sleep(i * 120).then(() => doStep(p))));
+          bubble(st.par[st.par.length - 1][1], msgs[msgs.length - 1], N[st.par[0][0]].col);
+          await sleep(500);
+        } else if (st.ask) {
+          const flagged = st.flagged || stoppedThisRun;
+          const trusted = mode === 'trusted' && !flagged;
+          if (trusted) {
+            await travel('risk', 'log', C.risk);
+            bubble('log', 'Within your rules: passed without waiting, logged for you', C.risk);
+            log('risk', 'log', 'Within the rules you set · went through without waiting · you can read it in the log', 'risk', 'your trust level: only exceptions wait');
+            await sleep(900);
+            await seq(st.then.map((x) => (x[0] === 'you' ? ['risk', x[1], x[2].replace('Approved', 'Passed by your rules'), x[3], 'your rules'] : x)));
+          } else {
+            await travel('risk', 'you', flagged ? C.stop : C.cyan);
+            status('you', 'wait');
+            bubble('you', flagged ? 'A check stopped something: your decision' : 'Ready: waiting for your yes', flagged ? C.stop : C.white);
+            log('risk', 'you', st.ask, 'wait', 'nothing leaves without your yes');
+            const v = await approval(st.ask, flagged);
+            if (v !== 'tour') { nYes++; counters(); }
+            if (v !== 'no') { status('you', 'ok'); await seq(st.then); }
+            else { status('you', 'stop'); bubble('you', 'Rejected: nothing was sent', C.stop); log('you', 'log', 'Rejected · nothing was sent · kept in the log', 'stop', 'You'); }
+          }
+        } else {
+          const m = await doStep(st);
+          bubble(st[1], m, st[3] === 'stop' ? C.stop : N[st[0]].col === C.white ? C.cyan : N[st[0]].col);
+          await sleep(st[3] === 'stop' ? 900 : 380);
+        }
+      }
+    };
+    await seq(sc.steps);
+    await sleep(2200);
+    } catch (e) { log(null, null, 'The example stopped: start it again', 'stop', ''); }
+    finally {
+      reset();
+      document.querySelectorAll('#scen button').forEach((b) => { b.disabled = false; });
+      busy = false;
+    }
+  }
+
+  const scen = $('scen');
+  S.forEach((sc, i) => {
+    const b = document.createElement('button'); b.textContent = sc.t; b.dataset.i = i;
+    b.addEventListener('click', () => { setAuto(false); run(sc, b); });
+    scen.appendChild(b);
+  });
+  document.querySelectorAll('#mode button').forEach((b) => b.addEventListener('click', () => {
+    mode = b.dataset.m;
+    document.querySelectorAll('#mode button').forEach((x) => x.classList.toggle('on', x === b));
+    log(null, null, mode === 'trusted' ? 'Trust level: only exceptions wait for you. Anything a check stops still comes to you.' : 'Trust level: everything waits for your yes.', 'wait', 'you can change it at any time, agent by agent');
+  }));
+  function setAuto(v) { auto = v; $('play').textContent = v ? 'Pause the tour' : 'Play the tour'; armTimer(); }
+  $('play').addEventListener('click', () => { setAuto(!auto); if (auto) tour(); });
+
+  let tourI = 0, touring = false;
+  async function tour() {
+    if (touring) return; touring = true;
+    try { while (auto) {
+      if (!busy) {
+        const btns = document.querySelectorAll('#scen button');
+        await run(S[tourI % S.length], btns[tourI % S.length]);
+        tourI++;
+        await sleep(1800);
+      } else await sleep(500);
+    } } finally { touring = false; }
+  }
+  // start the tour only when the demo is on screen
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (auto) tour(); }, 700); } }, { threshold: 0.25 });
+    io.observe($('stage'));
+  } else setTimeout(() => { if (auto) tour(); }, 1500);
+  showSheet('chief');
+  const stg = $('stage'); if (stg.scrollWidth > stg.clientWidth) stg.scrollLeft = (stg.scrollWidth - stg.clientWidth) / 2;
+})();
+</script>
+</body>
+</html>

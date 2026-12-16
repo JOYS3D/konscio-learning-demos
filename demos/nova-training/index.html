@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:," />
+  <meta http-equiv="Content-Language" content="en" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Training — AI CRM demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface2: #273449;
+      --border: #334155;
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo span { color: var(--text); }
+    .nav-tabs { display: flex; gap: 4px; }
+    .nav-tab {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all .2s;
+    }
+    .nav-tab.active, .nav-tab:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .nav-tab.active { color: var(--blue); }
+
+    /* ─── VIEWS ─── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ─── FORM PAGE ─── */
+    .form-page {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+      background: radial-gradient(ellipse at 50% 0%, #1e3a5f 0%, var(--bg) 60%);
+    }
+    .form-wrap {
+      width: 100%;
+      max-width: 560px;
+    }
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .form-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59,130,246,.15);
+      border: 1px solid rgba(59,130,246,.3);
+      color: var(--blue);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 16px;
+    }
+    .form-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .form-header p { color: var(--muted); font-size: 15px; }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 500; color: var(--muted); }
+    label .req { color: var(--blue); margin-left: 2px; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color .2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+    textarea { resize: vertical; min-height: 80px; }
+    select option { background: var(--surface); }
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .checkbox-group input[type=checkbox] {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--blue);
+    }
+    .checkbox-group label { font-size: 13px; color: var(--muted); cursor: pointer; }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .btn-submit:hover { background: var(--blue-dark); }
+    .btn-submit:active { transform: scale(.99); }
+
+    /* ─── LOADING OVERLAY ─── */
+    #loading-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(15,23,42,.85);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #loading-overlay.show { display: flex; }
+    .spinner {
+      width: 48px; height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-steps { text-align: center; }
+    .loading-steps p { color: var(--text); font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .loading-step {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 4px 0;
+      transition: color .3s;
+    }
+    .loading-step.done { color: var(--green); }
+    .loading-step.active { color: var(--blue); }
+
+    /* ─── SUCCESS ─── */
+    #success-view {
+      display: none;
+      text-align: center;
+      padding: 48px 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    #success-view.show { display: block; }
+    .success-icon {
+      width: 64px; height: 64px;
+      background: rgba(34,197,94,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+    #success-view h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    #success-view p { color: var(--muted); font-size: 14px; }
+
+    /* ─── DASHBOARD ─── */
+    .dashboard-page { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .dash-header h2 { font-size: 22px; font-weight: 700; }
+    .dash-header p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .btn-refresh {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .2s;
+    }
+    .btn-refresh:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Stats */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-num { font-size: 28px; font-weight: 700; color: var(--blue); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all .2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: rgba(59,130,246,.08);
+    }
+
+    /* Prospect Cards */
+    .prospects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .prospect-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color .2s, transform .2s;
+      position: relative;
+    }
+    .prospect-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .avatar {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--blue) 0%, #8b5cf6 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .card-name-wrap { flex: 1; margin-left: 12px; }
+    .card-name { font-weight: 600; font-size: 15px; }
+    .card-email { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .card-date { color: var(--muted); font-size: 11px; }
+
+    .card-meta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-formation { background: rgba(59,130,246,.15); color: #60a5fa; }
+    .badge-chaud { background: rgba(239,68,68,.15); color: #f87171; }
+    .badge-tiede { background: rgba(249,115,22,.15); color: #fb923c; }
+    .badge-froid { background: rgba(148,163,184,.12); color: #94a3b8; }
+    .badge-nouveau { background: rgba(148,163,184,.12); color: #94a3b8; }
+    .badge-valider { background: rgba(249,115,22,.15); color: #fb923c; }
+    .badge-envoye { background: rgba(34,197,94,.15); color: #4ade80; }
+    .badge-rdv { background: rgba(139,92,246,.15); color: #a78bfa; }
+    .badge-perdu { background: rgba(239,68,68,.12); color: #f87171; }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .score-label { font-size: 12px; color: var(--muted); }
+    .score-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .score-bar { height: 100%; border-radius: 3px; transition: width .8s ease; }
+    .score-bar.high { background: var(--green); }
+    .score-bar.mid { background: var(--orange); }
+    .score-bar.low { background: var(--red); }
+    .score-num { font-size: 15px; font-weight: 700; min-width: 32px; text-align: right; }
+    .score-num.high { color: var(--green); }
+    .score-num.mid { color: var(--orange); }
+    .score-num.low { color: var(--red); }
+
+    .raison { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 12px; }
+
+    .email-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .email-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .email-subject { font-size: 12px; font-weight: 600; color: var(--text); }
+    .email-toggle {
+      background: none;
+      border: none;
+      color: var(--blue);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .email-body {
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      display: none;
+    }
+    .email-body.expanded { display: block; }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .status-select {
+      flex: 1;
+      padding: 7px 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-gmail {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      background: rgba(59,130,246,.12);
+      border: 1px solid rgba(59,130,246,.3);
+      color: var(--blue);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+    .btn-gmail:hover { background: rgba(59,130,246,.2); }
+    .btn-gmail.sent {
+      background: rgba(34,197,94,.12);
+      border-color: rgba(34,197,94,.3);
+      color: var(--green);
+      cursor: default;
+    }
+
+    /* New prospect indicator */
+    .new-dot {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.3); }
+    }
+
+    /* ─── WORKFLOW VIEW ─── */
+    .workflow-page { padding: 40px 24px; max-width: 900px; margin: 0 auto; }
+    .workflow-page h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .workflow-page > p { color: var(--muted); font-size: 14px; margin-bottom: 40px; }
+
+    .workflow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .workflow-steps::before {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 40px;
+      bottom: 40px;
+      width: 2px;
+      background: var(--border);
+    }
+    .wf-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 16px 0;
+      position: relative;
+    }
+    .wf-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      z-index: 1;
+      border: 2px solid var(--border);
+      background: var(--surface);
+    }
+    .wf-icon.blue { border-color: var(--blue); background: rgba(59,130,246,.1); }
+    .wf-icon.green { border-color: var(--green); background: rgba(34,197,94,.1); }
+    .wf-icon.orange { border-color: var(--orange); background: rgba(249,115,22,.1); }
+    .wf-icon.purple { border-color: #8b5cf6; background: rgba(139,92,246,.1); }
+
+    .wf-content { flex: 1; padding-top: 12px; }
+    .wf-content h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .wf-content p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .wf-tag {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Notification toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 300;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all .3s ease;
+      max-width: 320px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { font-size: 18px; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: repeat(3, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .form-group { grid-column: auto; }
+      .prospects-grid { grid-template-columns: 1fr; }
+      nav { height: auto; flex-wrap: wrap; justify-content: center; padding: 8px 12px; gap: 6px; }
+      .nav-tab { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="kx-demo-bar" style="position:relative;z-index:40;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:40px;padding:8px 18px;background:#070c1a;color:#cdd8f0;font:500 12.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;border-bottom:1px solid rgba(200,220,255,.18)"><a href="../../" style="color:#eef3ff;text-decoration:none;font-weight:700">&larr; Our work</a><span><b style="color:#19e6ff;font-weight:700">Konscio</b> &middot; demo &middot; For example: every company, person and figure here is invented.</span><a href="https://konscio.ai/free-audit/" style="margin-left:auto;color:#19e6ff;font-weight:700;text-decoration:none;white-space:nowrap">Want this for your company? Free AI audit &rarr;</a></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">⚡ Nova<span>Training</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showView('form')">📋 Form</button>
+    <button class="nav-tab" onclick="showView('dashboard')">📊 Dashboard</button>
+    <button class="nav-tab" onclick="showView('workflow')">🔄 Workflow</button>
+  </div>
+</nav>
+
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-steps">
+    <p>AI analysis running… <span style="font-weight:400;font-size:12px;color:#94a3b8">(simulated steps)</span></p>
+    <div class="loading-step" id="step1">📥 Receiving the prospect data</div>
+    <div class="loading-step" id="step2">🗄️ Saving to Airtable</div>
+    <div class="loading-step" id="step3">🤖 OpenAI GPT-4o analysis</div>
+    <div class="loading-step" id="step4">📊 Calculating the AI score</div>
+    <div class="loading-step" id="step5">✉️ Writing the email</div>
+    <div class="loading-step" id="step6">📩 Simulated draft (nothing is created)</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✅</span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ═══ FORMULAIRE ═══ -->
+<div class="view active" id="view-form">
+  <div class="form-page">
+    <div class="form-wrap">
+      <div class="form-header">
+        <div class="form-badge">✦ Nova Training</div>
+        <h1>Request for information</h1>
+        <p>Fill in this form and our team replies within 24 hours (example: no reply will be sent).</p>
+        <p style="font-size:12px;margin-top:8px;">Demo: nothing is sent, what you type stays on this page.</p>
+      </div>
+
+      <div class="form-card" id="form-card">
+        <form id="prospect-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First name <span class="req">*</span></label>
+              <input type="text" id="f-prenom" placeholder="Sarah" required />
+            </div>
+            <div class="form-group">
+              <label>Last name <span class="req">*</span></label>
+              <input type="text" id="f-nom" placeholder="Martin" required />
+            </div>
+            <div class="form-group">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" id="f-email" placeholder="sarah@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="f-tel" placeholder="07 00 00 00 00" />
+            </div>
+            <div class="form-group full">
+              <label>Course wanted <span class="req">*</span></label>
+              <select id="f-formation" required>
+                <option value="">— Choose a course —</option>
+                <option>Bachelor in Digital Marketing</option>
+                <option>B2B Sales course</option>
+                <option>AI for Beginners course</option>
+                <option>Business English course</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Current situation <span class="req">*</span></label>
+              <select id="f-situation" required>
+                <option value="">— Your situation —</option>
+                <option>Employed</option>
+                <option>Job seeker</option>
+                <option>Student</option>
+                <option>Changing career</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Main goal <span class="req">*</span></label>
+              <textarea id="f-objectif" placeholder="e.g. I want to change career into digital marketing and work in an agency…" required></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Your main question</label>
+              <textarea id="f-question" placeholder="e.g. Can this course be taken as a work-study programme?"></textarea>
+            </div>
+            <div class="form-group full">
+              <div class="checkbox-group">
+                <input type="checkbox" id="f-consent" required />
+                <label for="f-consent">I agree to be contacted by Nova Training about my request. <span class="req">*</span></label>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">Send my request →</button>
+        </form>
+      </div>
+
+      <div id="success-view">
+        <div class="success-icon">✅</div>
+        <h2>Request received, <span id="success-name"></span> !</h2>
+        <p style="margin-bottom:16px;">In the real tool, the AI would analyse your profile. An adviser will review your file and reply within 24 hours. Demo example: no reply will be sent.</p>
+        <p style="color:#3b82f6; font-size:13px;">→ Example: a sample email is shown on the dashboard, nothing is sent.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="view" id="view-dashboard">
+  <div class="dashboard-page">
+    <div class="dash-header">
+      <div>
+        <h2>Sales dashboard</h2>
+        <p>Manage and qualify your prospects in real time</p>
+        <p style="color:#f97316;font-size:12px;margin-top:4px;">Example data: scores are simulated, the Gmail button opens nothing.</p>
+      </div>
+      <button class="btn-refresh" onclick="refreshDash()">↻ Refresh</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">5</div>
+        <div class="stat-label">Total prospects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#f97316" id="stat-valider">2</div>
+        <div class="stat-label">To validate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#ef4444" id="stat-chaud">2</div>
+        <div class="stat-label">Hot leads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#22c55e" id="stat-envoye">1</div>
+        <div class="stat-label">Emails sent</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#8b5cf6" id="stat-rdv">1</div>
+        <div class="stat-label">Meetings requested</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('chaud', this)">🔴 Hot</button>
+      <button class="filter-btn" onclick="setFilter('tiede', this)">🟠 Warm</button>
+      <button class="filter-btn" onclick="setFilter('froid', this)">🔵 Cold</button>
+      <button class="filter-btn" onclick="setFilter('valider', this)">⏳ To validate</button>
+      <button class="filter-btn" onclick="setFilter('rdv', this)">📅 Meeting requested</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="prospects-grid" id="prospects-grid"></div>
+  </div>
+</div>
+
+<!-- ═══ WORKFLOW ═══ -->
+<div class="view" id="view-workflow">
+  <div class="workflow-page">
+    <h2>🔄 Automated workflow</h2>
+    <p>Here is how the system handles each new prospect, from start to finish.</p>
+    <p style="color:#f97316;font-size:13px;margin-bottom:28px;">Scripted example: the tools named below (Tally, Make, Airtable, OpenAI, Gmail) are steps played by the demo. None is really called, no email is created or sent, and the scores are simulated.</p>
+
+    <div class="workflow-steps">
+      <div class="wf-step">
+        <div class="wf-icon blue">📋</div>
+        <div class="wf-content">
+          <h3>1 — The prospect fills in the form</h3>
+          <p>The prospect completes the request on the public page (name, email, course wanted, goal, question). The form is hosted on Tally or directly in the app.</p>
+          <span class="wf-tag">Tally / Web page</span>
+        </div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon blue">⚡</div>
+        <div class="wf-content">
+          <h3>2 — Make receives the data (webhook)</h3>
+          <p>When the form is submitted, Make is triggered automatically through a webhook. The data arrives as JSON.</p>
+          <span class="wf-tag">Make — Webhook module</span>
+        </div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon green">🗄️</div>
+        <div class="wf-content">
+          <h3>3 — Airtable row created</h3>
+          <p>Make immediately creates a row in the Prospects table with the status “New” and the entry date. The prospect is visible in the CRM.</p>
+          <span class="wf-tag">Make — Airtable Create Record</span>
+        </div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon orange">🤖</div>
+        <div class="wf-content">
+          <h3>4 — OpenAI GPT-4o analysis</h3>
+          <p>Make sends the prospect's data to OpenAI with a structured prompt. The AI analyses the profile, judges how mature the project is and produces a score from 0 to 100.</p>
+          <span class="wf-tag">Make — OpenAI module</span>
+        </div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon orange">📊</div>
+        <div class="wf-content">
+          <h3>5 — Structured JSON returned</h3>
+          <p>OpenAI returns a precise JSON: AI score, temperature (Hot/Warm/Cold), reason for the score, email subject, email body. Make reads this JSON.</p>
+          <span class="wf-tag">JSON: score_ia, temperature, objet_email, corps_email, raison_score</span>
+        </div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon green">✏️</div>
+        <div class="wf-content">
+          <h3>6 — Airtable updated</h3>
+          <p>Make updates the Airtable row with all the AI fields. The status changes to “To validate”. The salesperson sees the enriched information in the dashboard.</p>
+          <span class="wf-tag">Make — Airtable Update Record</span>
+        </div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon purple">✉️</div>
+        <div class="wf-content">
+          <h3>7 — Gmail draft created</h3>
+          <p>Make creates a draft in Gmail with the subject and body written by the AI, already addressed to the prospect. The email is NOT sent automatically.</p>
+          <span class="wf-tag">Make — Gmail Create Draft</span>
+        </div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon blue">👤</div>
+        <div class="wf-content">
+          <h3>8 — Human approval</h3>
+          <p>The salesperson opens the dashboard, sees the score and temperature, reads the generated email, adjusts it if needed, then clicks Send in Gmail. A person keeps the final say.</p>
+          <span class="wf-tag">Nova Training dashboard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA MOCK ───
+const PROSPECTS = [
+  {
+    id: '1',
+    prenom: 'Sarah', nom: 'Martin',
+    email: 'sarah.martin@example.com', tel: '06 00 00 01 01',
+    formation: 'Bachelor in Digital Marketing',
+    situation: 'Employed',
+    objectif: 'I want to change career into digital marketing and work in an agency.',
+    question: 'Is it possible as a work-study programme?',
+    date: '2026-12-05',
+    score: 82,
+    temperature: 'Hot',
+    raison: 'Clear, motivated career-change project. Employed with experience, ready to fund it from her own training budget. A question about work-study shows strong interest.',
+    objet: 'Your request for the Bachelor in Digital Marketing — Nova Training',
+    email_body: `Hello Sarah,
+
+Thank you for your interest in our Bachelor in Digital Marketing!
+
+Your plan to move into digital marketing is entirely achievable from your current situation as an employee. The good news: this course is indeed available as a work-study programme, which would let you keep earning a salary while you train.
+
+To give you a precise answer on the terms, the work-study rhythms available and the next intakes, I suggest a 20-minute call with one of our advisers.
+
+Please do not hesitate to ask if you have any questions.
+
+Best wishes,
+The Nova Training team`,
+    statut: 'To validate',
+    gmail_sent: false,
+    is_new: true
+  },
+  {
+    id: '2',
+    prenom: 'Thomas', nom: 'Dubois',
+    email: 'thomas.dubois@example.com', tel: '07 00 00 01 02',
+    formation: 'AI for Beginners course',
+    situation: 'Job seeker',
+    objectif: 'Learn AI to get back into work quickly in tech.',
+    question: 'How long does the course last?',
+    date: '2026-12-04',
+    score: 74,
+    temperature: 'Hot',
+    raison: 'Job seeker motivated by AI, strong professional urgency. A question about duration suggests he is ready to commit.',
+    objet: 'AI for Beginners course — Reply to your request',
+    email_body: `Hello Thomas,
+
+Thank you for your interest in our AI for Beginners course!
+
+As a job seeker, you are in an ideal position to train: the course is designed for people with no technical background and will help you gain practical skills within a few weeks.
+
+To give you the exact length of the programme and the next available intakes, I invite you to book an appointment with our team. We can also look together at the funding options open to you.
+
+Kind regards,
+The Nova Training team`,
+    statut: 'Meeting requested',
+    gmail_sent: true,
+    is_new: false
+  },
+  {
+    id: '3',
+    prenom: 'Léa', nom: 'Fontaine',
+    email: 'lea.fontaine@example.com', tel: '',
+    formation: 'Business English course',
+    situation: 'Employed',
+    objectif: 'Improve my English for international meetings.',
+    question: '',
+    date: '2026-12-03',
+    score: 45,
+    temperature: 'Warm',
+    raison: 'Clear goal but not urgent. No specific question. Employed, no funding constraint, but the project is a lower priority.',
+    objet: 'Your Business English request — Nova Training',
+    email_body: `Hello Léa,
+
+Thank you for your interest in our Business English course!
+
+Your aim of improving your English for international exchanges fits our programme perfectly. Our lessons focus on spoken and written professional communication, with realistic role-plays.
+
+To present the full programme and the options (pace, in-person or remote), I suggest a quick chat with our team.
+
+See you soon,
+The Nova Training team`,
+    statut: 'To validate',
+    gmail_sent: false,
+    is_new: false
+  },
+  {
+    id: '4',
+    prenom: 'Marc', nom: 'Petit',
+    email: 'marc.petit@example.com', tel: '06 00 00 01 03',
+    formation: 'B2B Sales course',
+    situation: 'Changing career',
+    objectif: 'Move from a technician job into sales.',
+    question: 'Is a work placement included?',
+    date: '2026-12-02',
+    score: 68,
+    temperature: 'Warm',
+    raison: 'Interesting technician-to-sales move. The question about the placement shows real thought. Average score because the project is still vague.',
+    objet: 'B2B Sales course — Your profile suits us well',
+    email_body: `Hello Marc,
+
+Thank you for your message about the B2B Sales course!
+
+Your background as a technician is a real asset in B2B sales: customers appreciate salespeople who understand the products technically. As for the placement, our programme does include a period of practice in a company.
+
+I suggest a meeting with our head of studies so that he can explain the path in detail and check with you that your plan is feasible.
+
+Yours sincerely,
+The Nova Training team`,
+    statut: 'Email sent',
+    gmail_sent: true,
+    is_new: false
+  },
+  {
+    id: '5',
+    prenom: 'Julie', nom: 'Renard',
+    email: 'julie.renard@example.com', tel: '',
+    formation: 'Other',
+    situation: 'Student',
+    objectif: 'I am looking for a course but I do not know which one yet.',
+    question: 'Which courses do you offer?',
+    date: '2026-12-01',
+    score: 22,
+    temperature: 'Cold',
+    raison: 'Very vague project, a student with no clear direction. Generic question about the available courses. Not ready to commit yet.',
+    objet: 'Discover all the Nova Training courses',
+    email_body: `Hello Julie,
+
+Thank you for contacting us!
+
+We offer several courses: the Bachelor in Digital Marketing, AI for Beginners, B2B Sales and Business English.
+
+To guide you towards the course that best fits your career plan, I invite you to take a few minutes for a chat with one of our careers advisers. Together we will find the right path for you.
+
+See you very soon,
+The Nova Training team`,
+    statut: 'New',
+    gmail_sent: false,
+    is_new: false
+  }
+];
+
+let prospects = JSON.parse(JSON.stringify(PROSPECTS));
+let currentFilter = 'all';
+
+// ─── NAVIGATION ───
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'dashboard') renderCards();
+}
+
+// ─── FORM SUBMIT ───
+document.getElementById('prospect-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const prenom = document.getElementById('f-prenom').value;
+  const nom = document.getElementById('f-nom').value;
+  const email = document.getElementById('f-email').value;
+  const tel = document.getElementById('f-tel').value;
+  const formation = document.getElementById('f-formation').value;
+  const situation = document.getElementById('f-situation').value;
+  const objectif = document.getElementById('f-objectif').value;
+  const question = document.getElementById('f-question').value;
+
+  // Simulate processing
+  const overlay = document.getElementById('loading-overlay');
+  overlay.classList.add('show');
+  const steps = [1,2,3,4,5,6];
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i > 0) document.getElementById('step'+steps[i-1]).className = 'loading-step done';
+    if (i < steps.length) {
+      document.getElementById('step'+steps[i]).className = 'loading-step active';
+      i++;
+    } else {
+      clearInterval(interval);
+      setTimeout(() => {
+        overlay.classList.remove('show');
+        steps.forEach(s => document.getElementById('step'+s).className = 'loading-step');
+        // Add to prospects
+        const score = Math.floor(Math.random() * 40) + 55;
+        const temps = score > 70 ? 'Hot' : score > 45 ? 'Warm' : 'Cold';
+        prospects.unshift({
+          id: Date.now().toString(),
+          prenom, nom, email, tel, formation, situation, objectif, question,
+          date: new Date().toISOString().split('T')[0],
+          score,
+          temperature: temps,
+          raison: `Prospect analysed automatically. Score ${score}/100 based on how clear the goal is and the current situation.`,
+          objet: `Your request for ${formation} — Nova Training`,
+          email_body: `Hello ${prenom},\n\nThank you for your interest in ${formation}!\n\nYour profile fits our course well. I suggest a 20-minute chat to give you all the information.\n\nSee you soon,\nThe Nova Training team`,
+          statut: 'To validate',
+          gmail_sent: false,
+          is_new: true
+        });
+        document.getElementById('form-card').style.display = 'none';
+        document.getElementById('success-name').textContent = prenom;
+        document.getElementById('success-view').classList.add('show');
+        showToast('✅', `Simulated draft for ${prenom} (demo, nothing is created)`);
+        window.scrollTo(0, 0);
+      }, 600);
+    }
+  }, 700);
+});
+
+// ─── DASHBOARD ───
+function esc(v) {
+  return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function renderCards() {
+  const grid = document.getElementById('prospects-grid');
+  let filtered = prospects;
+  if (currentFilter === 'chaud') filtered = prospects.filter(p => p.temperature === 'Hot');
+  if (currentFilter === 'tiede') filtered = prospects.filter(p => p.temperature === 'Warm');
+  if (currentFilter === 'froid') filtered = prospects.filter(p => p.temperature === 'Cold');
+  if (currentFilter === 'valider') filtered = prospects.filter(p => p.statut === 'To validate');
+  if (currentFilter === 'rdv') filtered = prospects.filter(p => p.statut === 'Meeting requested');
+
+  grid.innerHTML = filtered.map(p => {
+    const scoreClass = p.score >= 70 ? 'high' : p.score >= 45 ? 'mid' : 'low';
+    const tempClass = p.temperature === 'Hot' ? 'chaud' : p.temperature === 'Warm' ? 'tiede' : 'froid';
+    const statusClass = {
+      'New': 'nouveau', 'To validate': 'valider',
+      'Email sent': 'envoye', 'Meeting requested': 'rdv', 'Lost': 'perdu'
+    }[p.statut] || 'nouveau';
+    const initials = esc((p.prenom[0] || '') + (p.nom[0] || ''));
+    return `
+    <div class="prospect-card" id="card-${p.id}">
+      ${p.is_new ? '<div class="new-dot"></div>' : ''}
+      <div class="card-top">
+        <div class="avatar">${initials}</div>
+        <div class="card-name-wrap">
+          <div class="card-name">${esc(p.prenom)} ${esc(p.nom)}</div>
+          <div class="card-email">${esc(p.email)}</div>
+        </div>
+        <div class="card-date">${esc(p.date)}</div>
+      </div>
+      <div class="card-meta">
+        <span class="badge badge-formation">${esc(p.formation)}</span>
+        <span class="badge badge-${tempClass}">${p.temperature === 'Hot' ? '🔴' : p.temperature === 'Warm' ? '🟠' : '🔵'} ${esc(p.temperature)}</span>
+        <span class="badge badge-${statusClass}">${esc(p.statut)}</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">AI score</span>
+        <div class="score-bar-wrap">
+          <div class="score-bar ${scoreClass}" style="width:${p.score}%"></div>
+        </div>
+        <span class="score-num ${scoreClass}">${p.score}</span>
+      </div>
+      <p class="raison">"${esc(p.raison)}"</p>
+      <div class="email-preview">
+        <div class="email-header">
+          <span class="email-subject">📧 ${esc(p.objet)}</span>
+          <button class="email-toggle" onclick="toggleEmail('email-${p.id}', this)">View email</button>
+        </div>
+        <div class="email-body" id="email-${p.id}">${esc(p.email_body).replace(/\n/g, '<br>')}</div>
+      </div>
+      <div class="card-actions">
+        <select class="status-select" onchange="changeStatus('${p.id}', this.value)">
+          ${['New','To validate','Email sent','Meeting requested','Lost'].map(s =>
+            `<option ${s === p.statut ? 'selected' : ''}>${s}</option>`
+          ).join('')}
+        </select>
+        <button class="btn-gmail ${p.gmail_sent ? 'sent' : ''}" onclick="${p.gmail_sent ? '' : `markGmail('${p.id}', this)`}">
+          ${p.gmail_sent ? '✅ Simulated' : '📩 Open in Gmail (simulated)'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+  updateStats();
+}
+
+function toggleEmail(id, btn) {
+  const el = document.getElementById(id);
+  const expanded = el.classList.toggle('expanded');
+  btn.textContent = expanded ? 'Hide' : 'View email';
+}
+
+function changeStatus(id, newStatus) {
+  const p = prospects.find(x => x.id === id);
+  if (p) {
+    p.statut = newStatus;
+    showToast('✏️', `Status updated: ${newStatus}`);
+    updateStats();
+  }
+}
+
+function markGmail(id, btn) {
+  const p = prospects.find(x => x.id === id);
+  if (p) {
+    p.gmail_sent = true;
+    btn.className = 'btn-gmail sent';
+    btn.textContent = '✅ Simulated';
+    btn.onclick = null;
+    showToast('📩', 'Simulated opening (demo, Gmail is not opened)');
+  }
+}
+
+function updateStats() {
+  document.getElementById('stat-total').textContent = prospects.length;
+  document.getElementById('stat-valider').textContent = prospects.filter(p => p.statut === 'To validate').length;
+  document.getElementById('stat-chaud').textContent = prospects.filter(p => p.temperature === 'Hot').length;
+  document.getElementById('stat-envoye').textContent = prospects.filter(p => p.statut === 'Email sent').length;
+  document.getElementById('stat-rdv').textContent = prospects.filter(p => p.statut === 'Meeting requested').length;
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function refreshDash() {
+  renderCards();
+  showToast('↻', 'Dashboard refreshed');
+}
+
+// ─── TOAST ───
+function showToast(icon, msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Init
+renderCards();
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ardoz — parent area</title>
+<meta name="description" content="Demo of the parent area: progress over ten weeks, strengths and weak points by subject, questions to ask the teacher. Invented data.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F6B57'/><path d='M9 17.5l4.2 4.2L23 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>document.documentElement.classList.add('js')</script>
+<style>body{padding-top:34px}.bandeau{top:34px!important}</style>
+</head>
+<body>
+<div id="kbar" style="position:fixed;top:0;left:0;right:0;height:34px;z-index:2147483000;background:#0b1430;color:#fff;font:13px/34px -apple-system,system-ui,'Segoe UI',Arial,sans-serif;display:flex;gap:14px;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">Konscio · demo · For example: every company, person and figure here is invented</span><a href="../../" style="color:#fff;margin-left:auto;text-decoration:underline;flex:none">← All learning demos</a></div>
+
+<header class="bandeau">
+  <div class="enveloppe bandeau-in">
+    <a class="marque" href="index.html"><b>Ardoz</b><span>demo</span></a>
+    <nav>
+      <a class="lien" href="eleve.html">Pupil side</a>
+      <a class="lien" href="parent.html" aria-current="page">Parent side</a>
+      <button class="bascule" type="button" aria-label="Change theme">
+        <svg class="i-jour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-nuit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M6.5 6.5 5 5M19 19l-1.5-1.5M6.5 17.5 5 19M19 5l-1.5 1.5"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="enveloppe" style="padding-top:26px; padding-bottom:30px; max-width:900px">
+
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px">
+    <span class="past past-ex"><span>Example — invented data, no AI connected</span></span>
+    <span class="past past-nu past-sp" style="font-weight:500"><span>Léo, Year 10 · week of 30 November</span></span>
+  </div>
+
+  <h1 style="font-size:clamp(28px,6.6vw,46px)">Where Léo stands</h1>
+  <p style="color:var(--encre-2); font-size:17px; margin-top:14px; max-width:620px">
+    Not a dashboard. Three figures, one curve, and the questions worth asking at the next meeting.
+  </p>
+
+  <!-- ===================== Les trois chiffres ===================== -->
+  <div class="gr gr-3 mo" style="margin-top:28px">
+    <div class="tuile">
+      <span class="et">Maths average · since term began</span>
+      <span class="nb" id="t1">12.0</span>
+      <span class="ap"><b>13.7</b> over the last three tests</span>
+    </div>
+    <div class="tuile">
+      <span class="et">Mistakes gone over one by one</span>
+      <span class="nb" id="t2">9</span>
+      <span class="ap">from the 4 maths assessments photographed since half-term</span>
+    </div>
+    <div class="tuile">
+      <span class="et">Time spent this week</span>
+      <span class="nb" id="t3">42</span>
+      <span class="ap">minutes, spread over 4 days</span>
+    </div>
+  </div>
+
+  <!-- ===================== La courbe ===================== -->
+  <section style="padding:34px 0 0">
+    <div class="carte mo">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:4px">
+        <div>
+          <h2 style="font-size:clamp(21px,4.6vw,28px)">Maths marks</h2>
+          <p style="color:var(--encre-3); font-size:14px; margin-top:5px">
+            Out of 20 · from 17 September to 26 November · invented example
+          </p>
+        </div>
+      </div>
+
+      <div class="graphe">
+        <svg id="svg" viewBox="0 0 680 248" role="img"
+             aria-label="Curve of maths marks over ten weeks, from 9 out of 20 on 17 September to 15 out of 20 on 26 November. The detailed marks are in the table under the chart.">
+          <defs>
+            <linearGradient id="degAire" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="var(--ac)" stop-opacity=".17"/>
+              <stop offset="100%" stop-color="var(--ac)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g id="g-fond"></g>
+          <g id="g-data"></g>
+        </svg>
+        <div class="info" id="info" role="presentation"></div>
+      </div>
+
+      <noscript><p class="sans-js" style="margin-top:14px"><b>JavaScript is turned off.</b> The chart cannot be drawn; the eight marks are in the table below.</p></noscript>
+
+      <details class="replie">
+        <summary>See the marks as figures</summary>
+        <table class="tableau-notes">
+          <caption class="sr">Maths marks, invented example</caption>
+          <thead><tr><th scope="col">Assessment</th><th scope="col">Chapter</th><th scope="col">Mark</th></tr></thead>
+          <tbody>
+            <tr><td>17 Sept</td><td>Algebra</td><td>9/20</td></tr>
+            <tr><td>24 Sept</td><td>Equations</td><td>11/20</td></tr>
+            <tr><td>1 Oct</td><td>Inequalities</td><td>10/20</td></tr>
+            <tr><td>8 Oct</td><td>Percentages</td><td>12/20</td></tr>
+            <tr><td>5 Nov</td><td>Statistics</td><td>13/20</td></tr>
+            <tr><td>12 Nov</td><td>Vectors</td><td>12/20</td></tr>
+            <tr><td>19 Nov</td><td>Straight lines</td><td>14/20</td></tr>
+            <tr><td>26 Nov</td><td>Linear functions</td><td>15/20</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13.5px; color:var(--encre-3); margin-top:10px">
+          Eight marks in ten weeks: three in-class tests and five short quizzes. Invented example — an hour-long test every three weeks is the usual pace in Year 10.
+        </p>
+      </details>
+
+      <div class="regle" style="margin-top:14px">
+        <span class="et">What the curve says, and what it does not say</span>
+        <p>It rises from an average of 10.5 before half-term to 13.5 after. It does <strong>not</strong> say that this is thanks to the application: ten weeks, eight assessments and a single pupil prove nothing — and anyway, these figures are invented.</p>
+        <p style="margin-top:11px">What one <em>could</em> measure, in real tracking, is rather this: does the same mistake come back from one paper to the next? In this example, the sign mistake is present in the first four assessments, then in only one of the last four.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== By subject ===================== -->
+  <section style="padding:34px 0 0">
+    <div class="carte mo">
+      <h2 style="font-size:clamp(21px,4.6vw,28px); margin-bottom:4px">By subject</h2>
+      <p style="color:var(--encre-3); font-size:14px; margin-bottom:8px">
+        The mark is the one from the last test handed back.
+      </p>
+
+      <div class="mat">
+        <div class="mat-n"><h3>Maths</h3><span class="note">15/20</span></div>
+        <div class="mat-d">
+          <span class="pt pt-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5 5L20 6.5"/></svg><span>Reading graphs and working out images, even with negatives</span></span>
+          <span class="pt pt-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 12 4l8.5 13.5z"/><path d="M12 10v3.5M12 16v.2"/></svg><span>Signs in an equation — keeps coming back since September</span></span>
+        </div>
+      </div>
+
+      <div class="mat">
+        <div class="mat-n"><h3>Physics and chemistry</h3><span class="note">12/20</span></div>
+        <div class="mat-d">
+          <span class="pt pt-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5 5L20 6.5"/></svg><span>Circuit diagrams, always neat and correct</span></span>
+          <span class="pt pt-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 12 4l8.5 13.5z"/><path d="M12 10v3.5M12 16v.2"/></svg><span>Unit conversions — to watch as well</span></span>
+        </div>
+      </div>
+
+      <div class="mat">
+        <div class="mat-n"><h3>French</h3><span class="note">13/20</span></div>
+        <div class="mat-d">
+          <span class="pt pt-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5 5L20 6.5"/></svg><span>Analysing a text: he sees what needs to be seen</span></span>
+          <span class="pt pt-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 12 4l8.5 13.5z"/><path d="M12 10v3.5M12 16v.2"/></svg><span>Building the plan before writing</span></span>
+        </div>
+      </div>
+
+      <div class="mat">
+        <div class="mat-n"><h3>English</h3><span class="note">14/20</span></div>
+        <div class="mat-d">
+          <span class="pt pt-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5 5L20 6.5"/></svg><span>Listening comprehension</span></span>
+          <span class="pt pt-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 12 4l8.5 13.5z"/><path d="M12 10v3.5M12 16v.2"/></svg><span>Past tenses: <i>I have seen</i> / <i>I saw</i></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Les 3 questions ===================== -->
+  <section style="padding:34px 0 0">
+    <div class="carte mo" style="background:var(--ac-doux); border-color:var(--ac-fond)">
+      <span class="sur">Next meeting</span>
+      <h2 style="font-size:clamp(21px,4.6vw,28px); margin:4px 0 6px">Three questions to ask the teacher</h2>
+      <p style="color:var(--encre-2); font-size:15.5px; margin-bottom:20px">
+        Not “how is it going?”. Three precise questions, drawn from what keeps coming back in his papers.
+      </p>
+      <div class="gr" style="gap:12px">
+        <div class="regle" style="margin-top:0">
+          <span class="et">01 · on what we have seen</span>
+          <p>“Léo loses marks on signs when he solves an equation, not on the method. Do you see it too when he speaks, in class?”</p>
+        </div>
+        <div class="regle" style="margin-top:0">
+          <span class="et">02 · on what we cannot see</span>
+          <p>“Does he say when he has not understood, or does he wait until the end of the lesson?”</p>
+        </div>
+        <div class="regle" style="margin-top:0">
+          <span class="et">03 · on what comes next</span>
+          <p>“In the next chapter, what will rest on what he has not yet mastered?”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Ce que le parent ne voit pas ===================== -->
+  <section style="padding:34px 0 0">
+    <div class="carte mo">
+      <h3 style="margin-bottom:10px">What you do not see — and it is deliberate</h3>
+      <p style="color:var(--encre-2); font-size:15.5px">
+        You see the topics, the mistakes and the progress. You do <strong>not</strong> see the conversation: what Léo writes when he does not understand belongs to him. A teenager who knows his parents read everything stops writing “I understood nothing” — and that is exactly the sentence the application needs in order to be of any use.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Bilan hebdo ===================== -->
+  <section style="padding:34px 0 0">
+    <div class="carte mo">
+      <h2 style="font-size:clamp(21px,4.6vw,28px)">Receive the week's summary</h2>
+      <p style="color:var(--encre-2); margin-top:11px; font-size:16px">
+        On Sunday evening, one page: what was gone over, what resists, and the three questions updated. Nothing else during the week.
+      </p>
+      <form class="form" data-attente novalidate>
+        <label class="sr" for="mail-parent">Your e-mail address</label>
+        <input id="mail-parent" type="email" name="courriel" placeholder="name@example.com" autocomplete="email" disabled>
+        <button class="bt bt-plein" type="submit" disabled>Receive the summary</button>
+        <p class="form-note">Demonstration: the form is not connected to anything.</p>
+        <noscript><p class="sans-js" style="grid-column:1/-1; margin:6px 0 0"><b>JavaScript is turned off:</b> the form stays locked on purpose, so that no address can end up in the page address.</p></noscript>
+        <div class="form-rep" role="status">
+          <strong>Nothing has been sent.</strong> This form is not connected yet: no address is recorded. We would rather say so than show a fake “thank you, see you Sunday”.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="suite">
+    <a class="bt bt-ligne bt-g" href="eleve.html">See what Léo sees</a>
+    <a class="bt bt-nu" href="index.html">Back to home</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="enveloppe">
+    <div class="av">
+      <b>Demonstration.</b> Léo does not exist. <b>No artificial intelligence is connected</b>: the marks, the curve, the working time and the comments on this page are written in by hand. No real pupil, no real school, no review, no user figure.
+    </div>
+    <div class="pied-l">
+      <a href="index.html">Home</a><a href="eleve.html">Pupil side</a>
+      <span style="margin-left:auto">Konscio · demo</span>
+    </div>
+  </div>
+</footer>
+
+<!-- app.js AVANT le script de cette page : il expose window.compter, que le
+     script ci-dessous appelle. Chargé après, le compteur ne tournait jamais. -->
+<script src="app.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Les chiffres ---------- */
+  /* Trois sorties, dans cet ordre : déjà visible → tout de suite ; sinon
+     l'observateur ; et dans tous les cas un garde-fou à 2 s. Sans lui, un
+     observateur qui ne se déclenche pas laisse le chiffre figé à 0 — c'est
+     ce qui arrivait. Un chiffre faux est pire qu'un chiffre pas animé. */
+  function unFois(el, fn){
+    var fait = false;
+    function go(){ if(fait) return; fait = true; fn(); }
+    var r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight && r.bottom > 0){ go(); return; }
+    if(!('IntersectionObserver' in window)){ go(); return; }
+    var o = new IntersectionObserver(function(l){
+      if(l[0].isIntersecting){ o.disconnect(); go(); }
+    }, { threshold:.3 });
+    o.observe(el);
+    setTimeout(go, 2000);
+  }
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!calme && window.compter){
+    [['t1',12,1],['t2',9,0],['t3',42,0]].forEach(function(t){
+      var el = document.getElementById(t[0]); if(!el) return;
+      el.textContent = t[2] ? '0.0' : '0';
+      unFois(el, function(){ window.compter(el, t[1], t[2]); });
+    });
+  }
+
+  /* ---------- La courbe. Une seule série : pas de légende, le titre la nomme.
+       Axe des notes complet (0 à 20) : le tronquer exagérerait la pente. ------ */
+  var N = [
+    {d:'17 Sept', c:'Algebra',   n:9},
+    {d:'24 Sept', c:'Equations',         n:11},
+    {d:'1 Oct', c:'Inequalities',       n:10},
+    {d:'8 Oct',   c:'Percentages',      n:12},
+    {d:'5 Nov',   c:'Statistics',      n:13},
+    {d:'12 Nov',  c:'Vectors',          n:12},
+    {d:'19 Nov',  c:'Straight lines',           n:14},
+    {d:'26 Nov',  c:'Linear functions', n:15}
+  ];
+  /* La géométrie dépend de la largeur : un viewBox large écrasé dans 335 px
+     rendrait les graduations à 5 px. On en choisit un par palier, et on
+     redessine si la fenêtre change de palier. */
+  var svg  = document.getElementById('svg');
+  var fond = document.getElementById('g-fond');
+  var data = document.getElementById('g-data');
+  var info = document.getElementById('info');
+  var G, petit;
+
+  function geometrie(){
+    var l = svg ? svg.getBoundingClientRect().width : 680;
+    petit = l < 520;
+    G = petit
+      ? { w:360, h:272, x0:32, x1:346, y0:26, y1:212, max:20, pas:[0,10,20], etiq:[0,3,7] }
+      : { w:680, h:248, x0:44, x1:654, y0:18, y1:206, max:20, pas:[0,5,10,15,20], etiq:[0,2,4,6,7] };
+  }
+  function X(i){ return G.x0 + i * (G.x1 - G.x0) / (N.length - 1); }
+  function Y(n){ return G.y1 - (n / G.max) * (G.y1 - G.y0); }
+  function el(nom, attrs, txt){
+    var e = document.createElementNS('http://www.w3.org/2000/svg', nom);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    if(txt != null) e.textContent = txt;
+    return e;
+  }
+
+  var vis, zone;
+
+  function dessiner(anime){
+    geometrie();
+    svg.setAttribute('viewBox', '0 0 ' + G.w + ' ' + G.h);
+    fond.textContent = ''; data.textContent = '';
+
+    G.pas.forEach(function(v){
+      fond.appendChild(el('line', {x1:G.x0, y1:Y(v), x2:G.x1, y2:Y(v), 'class':'g-grille'}));
+      fond.appendChild(el('text', {x:G.x0-8, y:Y(v)+4, 'text-anchor':'end', 'class':'g-axe'}, v));
+    });
+    G.etiq.forEach(function(i){
+      var a = i === 0 ? 'start' : (i === N.length-1 ? 'end' : 'middle');
+      fond.appendChild(el('text', {x:X(i), y:G.y1+20, 'text-anchor':a, 'class':'g-axe'}, N[i].d));
+    });
+
+    var xj = (X(3) + X(4)) / 2;
+    fond.appendChild(el('line', {x1:xj, y1:G.y0, x2:xj, y2:G.y1, 'class':'g-jalon'}));
+    /* Un repère de CALENDRIER, pas un « avant/après » qui ferait passer la
+       courbe pour une preuve d'efficacité. Ce que l'app a changé, ou non,
+       se discute dans le texte sous le graphique — pas dans le dessin. */
+    fond.appendChild(el('text', {x:xj, y:G.y0-7, 'text-anchor':'middle', 'class':'g-jalon-t'},
+      petit ? 'Half-term' : 'autumn half-term'));
+
+    var d = N.map(function(p,i){ return (i?'L':'M') + X(i).toFixed(1) + ' ' + Y(p.n).toFixed(1); }).join(' ');
+    data.appendChild(el('path', {d:d + ' L' + X(N.length-1) + ' ' + G.y1 + ' L' + G.x0 + ' ' + G.y1 + ' Z', 'class':'g-aire'}));
+    var trait = el('path', {d:d, 'class':'g-trait'});
+    data.appendChild(trait);
+
+    N.forEach(function(p,i){
+      var dernier = i === N.length-1;
+      data.appendChild(el('circle', {cx:X(i), cy:Y(p.n), r:dernier?5:4,
+        'class': dernier ? 'g-pt-pl' : 'g-pt'}));
+    });
+    /* Étiquettes directes : le premier et le dernier, pas tous les points. */
+    data.appendChild(el('text', {x:X(0)+2, y:Y(N[0].n)-13, 'text-anchor':'start', 'class':'g-et'}, '9'));
+    data.appendChild(el('text', {x:X(N.length-1), y:Y(N[N.length-1].n)-14, 'text-anchor':'end', 'class':'g-et'}, '15/20'));
+
+    if(anime && !calme){
+      try{
+        var L = trait.getTotalLength();
+        trait.style.strokeDasharray = L; trait.style.strokeDashoffset = L;
+        requestAnimationFrame(function(){
+          trait.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.22,.61,.36,1)';
+          trait.style.strokeDashoffset = '0';
+        });
+        setTimeout(function(){ trait.style.strokeDasharray = 'none'; }, 1700);
+      }catch(e){}
+    }
+
+    vis = el('line', {x1:0, y1:G.y0, x2:0, y2:G.y1, 'class':'g-viseur'});
+    data.appendChild(vis);
+    zone = el('rect', {x:G.x0-18, y:G.y0-6, width:(G.x1-G.x0)+36, height:(G.y1-G.y0)+12, 'class':'g-zone'});
+    data.appendChild(zone);
+  }
+
+  function viser(ev){
+    var r = svg.getBoundingClientRect();
+    var cx = (ev.clientX - r.left) / r.width * G.w;
+    var i = 0, dist = 1e9;
+    N.forEach(function(p, j){ var dd = Math.abs(X(j) - cx); if(dd < dist){ dist = dd; i = j; } });
+    vis.setAttribute('x1', X(i)); vis.setAttribute('x2', X(i));
+    vis.classList.add('on');
+    info.innerHTML = '<b>' + N[i].n + '/20</b><span>' + N[i].d + ' · ' + N[i].c + '</span>';
+    /* Bornée en pixels : en pourcentage pur, la bulle du premier et du dernier
+       point dépassait du cadre (mesuré : 31 px coupés sur un écran de 320). */
+    var cadre = info.parentNode.getBoundingClientRect();
+    var demi  = info.offsetWidth / 2;
+    var px    = X(i) / G.w * cadre.width;
+    if(cadre.width > info.offsetWidth + 8){
+      px = Math.min(Math.max(px, demi + 2), cadre.width - demi - 2);
+    }
+    info.style.left = px + 'px';
+    info.style.top  = (Y(N[i].n) / G.h * r.height) + 'px';
+    info.classList.add('on');
+  }
+  function cacher(){ if(vis) vis.classList.remove('on'); info.classList.remove('on'); }
+
+  if(svg && fond && data){
+    dessiner(true);
+    svg.addEventListener('pointermove', viser);
+    svg.addEventListener('pointerleave', cacher);
+    svg.addEventListener('pointerdown', viser);
+    /* Pas de verrou requestAnimationFrame sur un écouteur : il ne tourne pas
+       dans un onglet caché et resterait fermé. Un simple délai suffit. */
+    var minuteur = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(minuteur);
+      minuteur = setTimeout(function(){
+        var avant = petit; geometrie();
+        if(petit !== avant){ cacher(); dessiner(false); }
+      }, 180);
+    });
+  }
+})();
+</script>
+</body>
+</html>

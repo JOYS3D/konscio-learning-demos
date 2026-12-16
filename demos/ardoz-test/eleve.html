@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ardoz — côté élève</title>
+<meta name="description" content="Démo du parcours élève : photo du contrôle, repérage des erreurs, explication, exercices ciblés et fiche de révision. Données fictives.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F6B57'/><path d='M9 17.5l4.2 4.2L23 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>document.documentElement.classList.add('js')</script>
+<style>body{padding-top:34px}.bandeau{top:34px!important}</style>
+</head>
+<body>
+<div id="kbar" style="position:fixed;top:0;left:0;right:0;height:34px;z-index:2147483000;background:#0b1430;color:#fff;font:13px/34px -apple-system,system-ui,'Segoe UI',Arial,sans-serif;display:flex;gap:14px;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">Konscio · demo · For example: every company, person and figure here is invented</span><a href="../../" style="color:#fff;margin-left:auto;text-decoration:underline;flex:none">← All learning demos</a></div>
+
+<header class="bandeau">
+  <div class="enveloppe bandeau-in">
+    <a class="marque" href="index.html"><b>Ardoz</b><span>demo</span></a>
+    <nav>
+      <a class="lien" href="eleve.html" aria-current="page">Pupil side</a>
+      <a class="lien" href="parent.html">Parent side</a>
+      <button class="bascule" type="button" aria-label="Change theme">
+        <svg class="i-jour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-nuit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M6.5 6.5 5 5M19 19l-1.5-1.5M6.5 17.5 5 19M19 5l-1.5 1.5"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="enveloppe etroit" style="padding-top:26px; padding-bottom:30px">
+
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:20px">
+    <span class="past past-ex"><span>Example — Léo, Year 10 · no AI connected</span></span>
+    <span class="past past-nu past-sp" style="font-weight:500">Test of 26 November</span>
+  </div>
+
+  <noscript><p class="sans-js"><b>JavaScript is turned off.</b> The walk-through (the photo, the conversation, the exercises) cannot run. The marked paper and the revision sheet stay readable below.</p></noscript>
+
+  <h1 style="font-size:clamp(26px,6.2vw,38px); margin-bottom:20px">Léo's test</h1>
+
+  <!-- Progression -->
+  <div class="pas" id="pas" role="group" aria-label="Progress through the walk-through">
+    <span class="pas-i ici" data-p="1"><b>1</b><em>The photo</em></span><i class="pas-l"></i>
+    <span class="pas-i" data-p="2"><b>2</b><em>Your mistakes</em></span><i class="pas-l"></i>
+    <span class="pas-i" data-p="3"><b>3</b><em>The exercises</em></span><i class="pas-l"></i>
+    <span class="pas-i" data-p="4"><b>4</b><em>Your sheet</em></span>
+  </div>
+
+  <!-- ===================== ÉTAPE 1 — la photo ===================== -->
+  <section class="etape ouverte" id="e1" tabindex="-1" style="padding:0">
+    <div class="viseur" id="viseur">
+      <div class="viseur-txt" id="viseur-txt">
+        <div class="ic-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2 2 0 0 1 5 6.5h1.6a2 2 0 0 0 1.7-1l.5-.9a2 2 0 0 1 1.7-1h3a2 2 0 0 1 1.7 1l.5.9a2 2 0 0 0 1.7 1H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>
+        </div>
+        <h2>Photograph your test</h2>
+        <p>The one the teacher marked, with the comments. Lay it flat, and that is all.</p>
+        <button class="bt bt-plein bt-g" id="bt-photo" type="button">Take the photo</button>
+        <p style="font-size:12.5px; color:var(--encre-3); margin-top:14px">
+          Demo: no camera is turned on, the paper is drawn.
+        </p>
+      </div>
+    </div>
+
+    <div id="apres-photo" hidden>
+      <div class="copie-cadre">
+        <div class="copie" id="copie" role="group" aria-label="Marked test, invented example">
+          <div class="balai" aria-hidden="true"></div>
+          <div class="copie-tete">
+            <b>Maths test</b>
+            <span>Linear functions · Year 10</span>
+            <span>Marking: 2.5 marks per question</span>
+            <span class="copie-note" role="img" aria-label="Mark: 15 out of 20">15/20</span>
+          </div>
+          <div class="q"><div class="q-en">1. Give the gradient of <i>f</i>: <i>f</i>(x) = 3x − 2.</div>
+            <div class="q-rep"><i>3</i><span class="marque-prof" role="img" aria-label="correct">✓</span></div></div>
+          <div class="q"><div class="q-en">2. Give the y-intercept of <i>g</i>: <i>g</i>(x) = −2x + 5.</div>
+            <div class="q-rep"><i>5</i><span class="marque-prof" role="img" aria-label="correct">✓</span></div></div>
+          <div class="q"><div class="q-en">3. Work out <i>f</i>(−1).</div>
+            <div class="q-rep"><i>3 × (−1) − 2 = −5</i><span class="marque-prof" role="img" aria-label="correct">✓</span></div></div>
+          <div class="q q-faux"><span class="etiq-q">To go over</span>
+            <div class="q-en">4. Solve the equation <i>f</i>(x) = 7.</div>
+            <div class="q-rep"><i>3x = 7 − 2 = 5 so x = 5/3 ≈ 1.67</i><span class="marque-prof" role="img" aria-label="wrong, minus 2.5 marks">✗ −2.5</span></div>
+            <div class="q-note">add 2 to both sides!</div></div>
+          <div class="q"><div class="q-en">5. Is <i>f</i> increasing or decreasing? Justify.</div>
+            <div class="q-rep"><i>increasing, because 3 &gt; 0</i><span class="marque-prof" role="img" aria-label="correct">✓</span></div></div>
+          <div class="q"><div class="q-en">6. Work out <i>g</i>(3).</div>
+            <div class="q-rep"><i>−2 × 3 + 5 = −1</i><span class="marque-prof" role="img" aria-label="correct">✓</span></div></div>
+          <div class="q q-faux q-d2"><span class="etiq-q">To go over</span>
+            <div class="q-en">7. Solve the equation <i>g</i>(x) = 0.</div>
+            <div class="q-rep"><i>−2x = −5 so x = −5/2 = −2.5</i><span class="marque-prof" role="img" aria-label="wrong, minus 2.5 marks">✗ −2.5</span></div></div>
+          <div class="q"><div class="q-en">8. Are the straight lines representing <i>f</i> and <i>g</i> parallel? Justify.</div>
+            <div class="q-rep"><i>no: not the same gradient, 3 ≠ −2</i><span class="marque-prof" role="img" aria-label="correct">✓</span></div></div>
+        </div>
+      </div>
+
+      <div id="bloc-bilan" hidden>
+        <div class="bilan" role="status">
+          <span class="past past-ac">6 right out of 8</span>
+          <span class="past past-ex">2 to go over: Q4 and Q7</span>
+        </div>
+        <p style="color:var(--encre-2); font-size:16px">
+          The six right ones, we do not go back to. We look at the other two — and they look more alike than you think.
+        </p>
+        <div class="suite">
+          <button class="bt bt-plein bt-g" id="bt-vers-2" type="button">Go over question 4
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ÉTAPE 2 — la conversation ===================== -->
+  <section class="etape" id="e2" tabindex="-1" style="padding:0">
+    <h2 style="margin-bottom:6px">Questions 4 and 7</h2>
+    <p style="color:var(--encre-3); font-size:14.5px; margin-bottom:22px">
+      Answers written in advance for the demonstration — no AI is connected.
+    </p>
+    <div class="fil" id="fil" aria-live="polite"></div>
+    <div class="suite" id="suite-2" hidden>
+      <button class="bt bt-plein bt-g" id="bt-vers-3" type="button">The three exercises
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== ÉTAPE 3 — les exercices ===================== -->
+  <section class="etape" id="e3" tabindex="-1" style="padding:0">
+    <h2 style="margin-bottom:8px">Three exercises, one single habit</h2>
+    <p style="color:var(--encre-2); font-size:16px; margin-bottom:22px">
+      Each one is about a sign: one for each moment where you lost it, one for both at once. No trap elsewhere: if you slip, we will know exactly where.
+    </p>
+
+    <div class="gr" id="exos">
+      <div class="exo" data-rep="3" data-i="1">
+        <div class="exo-tete"><span class="exo-num">1</span><span class="exo-en">Solve the equation</span></div>
+        <div class="exo-eq">5x − 3 = 12</div>
+        <div class="saisie">
+          <label for="r1">x =</label>
+          <input id="r1" type="text" inputmode="text" autocomplete="off" placeholder="your answer">
+          <button class="bt bt-ligne" type="button" data-valider>Check</button>
+        </div>
+        <div class="verdict" role="status"></div>
+      </div>
+
+      <div class="exo" data-rep="-2" data-i="2">
+        <div class="exo-tete"><span class="exo-num">2</span><span class="exo-en">Solve the equation</span></div>
+        <div class="exo-eq">−3x + 1 = 7</div>
+        <div class="saisie">
+          <label for="r2">x =</label>
+          <input id="r2" type="text" inputmode="text" autocomplete="off" placeholder="your answer">
+          <button class="bt bt-ligne" type="button" data-valider>Check</button>
+        </div>
+        <div class="verdict" role="status"></div>
+      </div>
+
+      <div class="exo" data-rep="-1.5" data-i="3">
+        <div class="exo-tete"><span class="exo-num">3</span><span class="exo-en">Solve the equation</span></div>
+        <div class="exo-eq">−4x − 6 = 0</div>
+        <div class="saisie">
+          <label for="r3">x =</label>
+          <input id="r3" type="text" inputmode="text" autocomplete="off" placeholder="your answer">
+          <button class="bt bt-ligne" type="button" data-valider>Check</button>
+        </div>
+        <div class="verdict" role="status"></div>
+      </div>
+    </div>
+
+    <div class="suite">
+      <button class="bt bt-plein bt-g" id="bt-vers-4" type="button">See my revision sheet
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
+      </button>
+      <span style="font-size:14px; color:var(--encre-3)" id="compte-exos">0 out of 3 found</span>
+    </div>
+  </section>
+
+  <!-- ===================== ÉTAPE 4 — la fiche ===================== -->
+  <section class="etape" id="e4" tabindex="-1" style="padding:0">
+    <span class="sur">Sheet generated — test of 26 November</span>
+    <h2 style="margin:4px 0 22px">Linear functions</h2>
+
+    <div class="fiche">
+      <div class="col-f col-ok">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5 5L20 6.5"/></svg>What you have mastered</h3>
+        <ul class="lst">
+          <li>Reading a gradient and a y-intercept.</li>
+          <li>Working out an image, even with a negative number: <i>f</i>(−1) = −5.</li>
+          <li>Saying whether a linear function is <strong>increasing or decreasing</strong>, and justifying it.</li>
+          <li>Recognising that two straight lines are not parallel.</li>
+        </ul>
+      </div>
+      <div class="col-f col-re">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 12 4l8.5 13.5z"/><path d="M12 10v3.5M12 16v.2"/></svg>What we work on again</h3>
+        <ul class="lst">
+          <li>Moving a term to the other side of the = sign: <strong>the sign changes</strong>.</li>
+          <li>Dividing by a negative number: a quotient of two numbers with the <strong>same sign</strong> is positive, with <strong>opposite signs</strong> it is negative.</li>
+          <li>The checking habit: you substitute, you recalculate.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="regle">
+      <span class="et">To remember — the essentials</span>
+      <p><strong>An equation is a balance.</strong> What you do to one side, you do to the other. To make a “− 2” disappear, you add 2 — to both sides.</p>
+      <span class="calc">3x − 2 = 7
+3x − 2 <b>+ 2</b> = 7 <b>+ 2</b>
+3x = 9        x = <b>3</b></span>
+      <p style="margin-top:12px"><strong>And you check.</strong> Ten seconds: you replace x with what you found, and you see whether the equality holds.</p>
+    </div>
+
+    <div class="carte mo" style="margin-top:16px; background:var(--creux); border-color:transparent">
+      <h3 style="margin-bottom:10px">For the next test</h3>
+      <p style="color:var(--encre-2); font-size:15.5px">
+        Only one thing to watch: as soon as a “−” sign appears in an equation, slow down. That is where you lost your marks in this test.
+      </p>
+    </div>
+
+    <div class="suite">
+      <a class="bt bt-plein bt-g" href="parent.html">Share the summary with my parents</a>
+      <button class="bt bt-ligne bt-g" type="button" id="bt-recommencer">Redo the demo</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="enveloppe">
+    <div class="av">
+      <b>Demonstration.</b> Léo does not exist, the test was drawn for this page, and the assistant's answers are written in advance: no artificial intelligence is connected. No real pupil's paper was used.
+    </div>
+    <div class="pied-l">
+      <a href="index.html">Home</a><a href="parent.html">Parent side</a>
+      <span style="margin-left:auto">Konscio · demo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(i){ return document.getElementById(i); };
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---------- Navigation entre les étapes ---------- */
+  var etape = 1;
+  function aller(n){
+    etape = n;
+    [1,2,3,4].forEach(function(i){
+      var s = $('e'+i); if(s) s.classList.toggle('ouverte', i===n);
+    });
+    [].forEach.call(document.querySelectorAll('#pas .pas-i'), function(el){
+      var p = +el.getAttribute('data-p');
+      el.classList.toggle('ici', p===n);
+      el.classList.toggle('fait', p<n);
+    });
+    var y = $('pas').getBoundingClientRect().top + window.pageYOffset - 76;
+    /* `behavior:'smooth'` passé en JS ignore `scroll-behavior:auto` du CSS :
+       la préférence « moins d'animations » doit être relue ici. */
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: calme ? 'auto' : 'smooth' });
+    /* Sans ceci, le focus retombe sur <body> et la tabulation repart du haut. */
+    var s = $('e'+n); if(s) s.focus({ preventScroll:true });
+  }
+
+  /* ---------- Étape 1 : la photo et le scan ---------- */
+  $('bt-photo').addEventListener('click', function(){
+    var v = $('viseur'), ap = $('apres-photo'), c = $('copie');
+    v.setAttribute('hidden',''); v.style.display = 'none';
+    ap.removeAttribute('hidden');
+    void c.offsetWidth;
+    c.classList.add('scanne');
+    setTimeout(function(){ c.classList.add('reperee'); }, 1500);
+    setTimeout(function(){
+      var b = $('bloc-bilan'); b.removeAttribute('hidden');
+      b.style.animation = 'entre .5s cubic-bezier(.22,.61,.36,1) forwards';
+    }, 2150);
+  });
+  $('bt-vers-2').addEventListener('click', function(){ aller(2); demarrerFil(); });
+
+  /* ---------- Étape 2 : la conversation, écrite à l'avance ---------- */
+  var C = [
+    { a:'ia', t:'Six questions out of eight are right. We are not going to explain again what you already know. Let us look at <strong>4</strong>.' },
+    { a:'ia', t:'You wrote: <span class="calc">3x = 7 − 2 = 5\nx  = 5/3 ≈ <em>1.67</em></span>The instinct was right: you wanted to move the −2 to the other side. That is exactly what you need to do.' },
+    { a:'ia', t:'But to make a “− 2” <strong>disappear</strong>, you have to <strong>add</strong> 2. And if you add 2 on the left, you add 2 on the right too — an equation is a balance.<span class="calc">3x − 2 = 7\n3x − 2 <b>+ 2</b> = 7 <b>+ 2</b>\n3x = <b>9</b>\nx  = <b>3</b></span>' },
+    { a:'ia', t:'And that is exactly what your teacher wrote in your margin: “<strong>add 2 to both sides!</strong>”. We stay with the teacher\'s method, not another one.' },
+    { a:'choix', o:[
+        { t:'What if I get it wrong again?', r:'It will happen. It does not matter: what counts is noticing <strong>before</strong> you hand the paper in.' },
+        { t:'OK, I understand', r:'Good. Then one last thing, and this one is useful everywhere.' }
+      ] },
+    { a:'ia', t:'The habit: <strong>you substitute, and you check</strong>. Ten seconds, and you know if it is right.<span class="calc">x = 5/3 → 3×(5/3)−2 = <em>3</em>  ✗\nx = 3   → 3×3−2     = <b>7</b>  ✓</span>' },
+    { a:'ia', t:'Now <strong>7</strong>. Another sign, another place.' },
+    { a:'ia', t:'You wrote: <span class="calc">−2x = −5\nx = −5/2 = <em>−2.5</em></span>And up to “−2x = −5”, everything is right. It is the last line that gives way.' },
+    { a:'choix', o:['Why?'] },
+    { a:'ia', t:'Because a negative number divided by a negative number gives a <strong>positive</strong> result.<span class="calc">−2x = −5\nx = (−5) ÷ (−2)\nx = <b>2.5</b>\n\ncheck.\n−2 × 2.5 + 5 = −5 + 5 = <b>0</b>  ✓</span>' },
+    { a:'ia', t:'And here is the real point. Your two mistakes go together: <strong>both times, it is a sign</strong>. Once moving a term across, once dividing. Two mechanisms, one single blind spot — and it is not the method, you have the method. The three exercises that follow are only about that.' }
+  ];
+
+  var fil = $('fil'), idx = 0, lance = false;
+
+  function bulleIA(html){
+    var d = document.createElement('div');
+    d.className = 'bulle b-ia';
+    d.innerHTML = '<span class="qui">AI assistant</span>' + html;
+    fil.appendChild(d);
+    return d;
+  }
+  function bulleEleve(txt){
+    var d = document.createElement('div');
+    d.className = 'bulle b-el'; d.innerHTML = txt;
+    fil.appendChild(d);
+  }
+  function ecrit(){
+    var d = document.createElement('div');
+    d.className = 'bulle b-ia'; d.id = 'ecrit-tmp';
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<span class="ecrit"><i></i><i></i><i></i></span>';
+    fil.appendChild(d);
+    return d;
+  }
+
+  function suivant(){
+    if(idx >= C.length){
+      var s = $('suite-2'); s.removeAttribute('hidden');
+      s.style.animation = 'entre .5s cubic-bezier(.22,.61,.36,1) forwards';
+      return;
+    }
+    var p = C[idx++];
+
+    if(p.a === 'choix'){
+      var box = document.createElement('div');
+      box.className = 'reponses';
+      p.o.forEach(function(opt){
+        var lib = typeof opt === 'string' ? opt : opt.t;
+        var rep = typeof opt === 'string' ? null : opt.r;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'rep-bt'; b.innerHTML = lib;
+        b.addEventListener('click', function(){
+          box.remove(); bulleEleve(lib);
+          if(!rep){ suivant(); return; }
+          var e = ecrit();
+          setTimeout(function(){ e.remove(); bulleIA(rep); setTimeout(suivant, 640); }, 560);
+        });
+        box.appendChild(b);
+      });
+      fil.appendChild(box);
+      return;
+    }
+
+    var e = ecrit();
+    setTimeout(function(){
+      e.remove(); bulleIA(p.t);
+      setTimeout(suivant, 640);
+    }, 560);
+  }
+  function demarrerFil(){ if(!lance){ lance = true; suivant(); } }
+
+  /* ---------- Étape 3 : les exercices ---------- */
+  var INDICE = {
+    1:'The −3 has to <strong>disappear</strong> on the left: what do you add to both sides?',
+    2:'Look at the sign of the number in front of x. You will have to divide by <strong>−3</strong>, not by 3.',
+    3:'Careful, it is not like question 7: once the −6 has moved to the other side, you divide a <strong>positive</strong> number by a negative one.'
+  };
+  var CORR = {
+    1:'<span class="calc">5x − 3 = 12\n5x − 3 <b>+ 3</b> = 12 <b>+ 3</b>\n5x = 15\nx  = <b>3</b></span>',
+    2:'<span class="calc">−3x + 1 = 7\n−3x = 7 <b>− 1</b> = 6\nx = 6 ÷ (−3) = <b>−2</b></span>',
+    3:'<span class="calc">−4x − 6 = 0\n−4x = <b>6</b>\nx = 6 ÷ (−4)\nx = <b>−1.5</b>   (= −3/2)</span>'
+  };
+
+  /* Accepte « 3 », « x=3 », « x = 3 », « -1,5 », « -1.5 », « -3/2 ». */
+  function lire(s){
+    s = String(s).toLowerCase().replace(/\s| /g,'')
+         .replace(/^x=/,'').replace(/,/g,'.').replace(/[−–—]/g,'-').replace(/^\+/,'');
+    if(!s) return null;
+    var fr = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    if(fr){ var d = parseFloat(fr[2]); return d === 0 ? null : parseFloat(fr[1]) / d; }
+    if(!/^-?\d+(\.\d+)?$/.test(s)) return null;
+    return parseFloat(s);
+  }
+
+  var trouves = 0;
+  [].forEach.call(document.querySelectorAll('#exos .exo'), function(exo){
+    var bon  = parseFloat(exo.getAttribute('data-rep'));
+    var num  = exo.getAttribute('data-i');
+    var ch   = exo.querySelector('input');
+    var bt   = exo.querySelector('[data-valider]');
+    var v    = exo.querySelector('.verdict');
+    var essais = 0, clos = false;
+
+    function valider(){
+      if(clos) return;
+      var x = lire(ch.value);
+      v.classList.add('on');
+
+      if(x === null){
+        v.className = 'verdict v-non on';
+        v.innerHTML = 'Write a number. Decimals are written with a point: <b>2.5</b>. A fraction works too: <b>5/2</b>.';
+        return;
+      }
+      if(Math.abs(x - bon) < 1e-9){
+        clos = true; trouves++;
+        exo.classList.add('fini');
+        v.className = 'verdict v-ok on';
+        v.innerHTML = '<b>That is it.</b> And now the habit: substitute and check.' + CORR[num];
+        ch.setAttribute('readonly','');
+        bt.disabled = true;
+        $('compte-exos').textContent = trouves + ' out of 3 found';
+        return;
+      }
+      essais++;
+      v.className = 'verdict v-non on';
+      if(essais === 1){
+        /* « Presque » ne se dit que si la réponse l'est vraiment. */
+        var proche = Math.abs(x - bon) <= 1;
+        v.innerHTML = (proche ? '<b>Nearly.</b> ' : '') + INDICE[num] +
+          '<br><span style="color:var(--encre-2); font-size:13.5px">Try again — we do not give the answer on the first go.</span>';
+      }else{
+        clos = true;
+        exo.classList.add('corrige');
+        v.innerHTML = '<b>We will do it together.</b>' + CORR[num];
+        ch.setAttribute('readonly','');
+        bt.disabled = true;
+      }
+    }
+    bt.addEventListener('click', valider);
+    ch.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); valider(); } });
+  });
+
+  $('bt-vers-3').addEventListener('click', function(){ aller(3); });
+  $('bt-vers-4').addEventListener('click', function(){ aller(4); });
+  $('bt-recommencer').addEventListener('click', function(){ location.reload(); });
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ardoz — mockup</title>
+<meta name="description" content="Mockup of a study-support and guidance app for secondary-school pupils: the private tutor who remembers everything. Invented pupil, no AI connected, nothing is live.">
+
+<!-- Carte de partage (X, LinkedIn, WhatsApp) -->
+<style>
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/caveat-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/caveat-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/hanken-grotesk-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/hanken-grotesk-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/hanken-grotesk-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/hanken-grotesk-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/hanken-grotesk-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Young Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/young-serif-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F6B57'/><path d='M9 17.5l4.2 4.2L23 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>
+/* Thème choisi par le visiteur, appliqué avant le premier affichage (même clé que la v1). ?theme=dark|light pour les captures. */
+(function(){ try{
+  var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("ardoz.maquette.theme");
+  if(t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+}catch(e){} })();
+</script>
+<style>
+/* ===========================================================================
+   Ardoz — maquette en ligne (v3, « l'œil de Bulletin »). Présentation + téléphone sur ordinateur,
+   app plein écran sur mobile. Chat au centre, menu en bas, graphiques faits de comptages.
+   Un seul fichier, aucune dépendance hors polices. Élève fictive : Inès.
+   Chronologie fictive : aujourd'hui = mercredi 7 octobre 2026 (le soir), DS vendredi 9.
+   Toutes les dates sont des jours de classe 2026 vérifiés (rentrée le 1er sept., Toussaint le 17 oct.).
+   =========================================================================== */
+:root{
+  color-scheme:light;
+  --bg:#EEF2F0; --surface:#FFFFFF; --surface-2:#F4F7F5; --ink:#15201C; --ink-2:#56635E; --ink-3:#5F6B66;
+  --line:#DCE4E0; --line-2:#EBF0ED; --accent:#0F6B57; --accent-soft:#E3F1EC; --on-accent:#FFFFFF; --on-status:#FFFFFF;
+  --red:#B9302C; --red-soft:#F9E6E5; --good:#1E7D3C; --good-soft:#E2F2E6; --warn:#8A5610; --warn-soft:#FBF0DC;
+  --seq-1:#5FB89F; --seq-2:#2A9077; --seq-3:#0F6B57;
+  --paper:#FFFDF7; --paper-line:#E7E1CF; --hand:#0A5143; --prof:#C8422F; --bezel:#15182A; --bezel-2:#3A3F55;
+  --shadow:0 18px 50px rgba(21,32,28,.18);
+  --display:"Young Serif",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand-font:"Caveat","Segoe Script","Bradley Hand",cursive;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0F1613; --surface:#161F1B; --surface-2:#1D2823; --ink:#EDF2EF; --ink-2:#AEBBB5; --ink-3:#8A9792;
+  --line:#28352F; --line-2:#222D28; --accent:#49C3A4; --accent-soft:#163229; --on-accent:#07130F; --on-status:#0F1613;
+  --red:#E36A66; --red-soft:#3A2425; --good:#4CBF73; --good-soft:#1C3326; --warn:#E0A94A; --warn-soft:#3A2F1A;
+  --seq-1:#2E8A70; --seq-2:#49C3A4; --seq-3:#8FE3CC;
+  --paper:#1A221E; --paper-line:#2E3A34; --hand:#8FE3CC; --prof:#E8705C; --bezel:#2B3340; --bezel-2:#4A5468;
+  --shadow:0 18px 50px rgba(0,0,0,.5); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0F1613; --surface:#161F1B; --surface-2:#1D2823; --ink:#EDF2EF; --ink-2:#AEBBB5; --ink-3:#8A9792;
+  --line:#28352F; --line-2:#222D28; --accent:#49C3A4; --accent-soft:#163229; --on-accent:#07130F; --on-status:#0F1613;
+  --red:#E36A66; --red-soft:#3A2425; --good:#4CBF73; --good-soft:#1C3326; --warn:#E0A94A; --warn-soft:#3A2F1A;
+  --seq-1:#2E8A70; --seq-2:#49C3A4; --seq-3:#8FE3CC;
+  --paper:#1A221E; --paper-line:#2E3A34; --hand:#8FE3CC; --prof:#E8705C; --bezel:#2B3340; --bezel-2:#4A5468;
+  --shadow:0 18px 50px rgba(0,0,0,.5); color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Scène (ordinateur) ---------- */
+.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:48px;max-width:1180px;margin:0 auto;padding-block:40px;padding-inline:24px;align-items:start}
+.pitch{max-width:600px}
+.pitch .kicker{font-size:13px;color:var(--ink-2);margin-bottom:14px}
+.pitch h1{font-family:var(--display);font-size:clamp(34px,4.2vw,50px);line-height:1.05;margin-bottom:18px}
+.pitch .lead{font-size:18px;color:var(--ink-2);max-width:52ch;margin-bottom:28px}
+.pitch h2{font-family:var(--display);font-size:20px;margin:32px 0 12px}
+.pitch ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pitch li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;max-width:56ch}
+.pitch li b{font-weight:600}
+.pitch li .n{font-family:var(--display);color:var(--accent);font-size:17px;line-height:1.3}
+.pitch .note{background:var(--surface);border-left:3px solid var(--warn);padding:12px 14px;border-radius:0 8px 8px 0;color:var(--ink-2);font-size:14px;max-width:56ch}
+.pitch .srcs{display:flex;flex-wrap:wrap;gap:8px}
+.pitch .srcs a{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;text-decoration:none;color:var(--ink)}
+.pitch .srcs a:hover{border-color:var(--accent)}
+.phone-wrap{position:sticky;top:32px;display:flex;justify-content:center}
+.phone{width:390px;height:min(810px,calc(100dvh - 64px));background:var(--surface);border-radius:44px;box-shadow:var(--shadow),0 0 0 10px var(--bezel),0 0 0 12px var(--bezel-2);overflow:hidden;position:relative}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:var(--bezel);border-radius:20px;z-index:5}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.app::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;background:var(--bg);z-index:4}
+.screen{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-top:46px;scroll-behavior:smooth}
+.screen::-webkit-scrollbar{display:none}
+/* une barre collante se cale sur le bord du contenu, donc déjà sous les 46 px de l'encoche : top:0, pas 46 */
+.topbar{top:0}
+@media (max-width:900px){
+  .stage{display:block;padding:0;max-width:none}
+  .pitch{display:none}
+  .phone-wrap{position:static;display:block}
+  .phone{width:100%;height:100%;height:100dvh;border-radius:0;box-shadow:none}
+  .phone::before{display:none}
+  .screen{padding-top:env(safe-area-inset-top,0px)}
+  .app::before{height:env(safe-area-inset-top,0px)}
+  .tabbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- Barre d'onglets ---------- */
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--surface);padding:8px 6px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--ink-3);padding:4px 0;border-radius:8px;position:relative;text-align:center;min-height:44px}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+.tabbar .badge{position:absolute;top:0;left:calc(50% + 6px);width:10px;height:10px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .25s}
+.tabbar .badge.on{transform:scale(1)}
+
+/* ---------- Composants ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 18px 6px;position:sticky;background:var(--bg);z-index:3}
+.topbar .back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);flex:none}
+.topbar .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.topbar h2{font-family:var(--display);font-size:20px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;padding:14px 18px 4px;flex-wrap:wrap}
+.brand h1{font-family:var(--display);font-size:26px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;font-weight:400}
+.brand h1 svg{width:24px;height:22px}
+.brand .year{font-size:12px;color:var(--ink-3)}
+.fictif{margin:0 18px;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:600;background:var(--warn-soft);color:var(--warn)}
+.fictif::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.sec{padding:18px 18px 6px}
+.sec h2{font-family:var(--display);font-size:18px}
+.sec .sub{font-size:13px;color:var(--ink-2);margin-top:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:10px 18px 0;padding:14px 16px}
+.card.flat{border:0;background:var(--surface-2)}
+.card h3{font-size:15px;font-weight:600}
+.card p{color:var(--ink-2);font-size:14px;margin-top:6px}
+.card .date{font-size:12px;color:var(--ink-3);margin-top:2px}
+.card .tiny{font-size:12px;color:var(--ink-2)}
+.act{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:12px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--ink-2);font-size:13px}
+.tiny{color:var(--ink-3);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{border:1px solid var(--line);background:var(--surface)}
+.btn.sm{height:44px;padding:0 14px;font-size:13px;border-radius:12px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+button.chip:hover{border-color:var(--accent);color:var(--accent)}
+.status{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.status svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.status.good{background:var(--good-soft);color:var(--good)}
+.status.warn{background:var(--warn-soft);color:var(--warn)}
+.status.bad{background:var(--red-soft);color:var(--red)}
+.status.acc{background:var(--accent-soft);color:var(--accent)}
+.status.neutre{background:var(--line-2);color:var(--ink-2)}
+.list{display:grid}
+.list .item{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line-2);width:100%;min-height:44px}
+.list .item:last-child{border-bottom:0}
+.item .name{font-weight:600;display:block}
+.item .meta{font-size:12px;color:var(--ink-2);display:block}
+.item .g{font-family:var(--display);font-size:22px;min-width:40px;text-align:right}
+.item .ic{width:36px;height:36px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.item .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item .chev{width:18px;height:18px;stroke:var(--ink-3);fill:none;stroke-width:2;flex:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 18px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi .v{font-family:var(--display);font-size:28px;line-height:1.05}
+.kpi .l{font-size:12px;color:var(--ink-2);margin-top:4px}
+.avert{margin:12px 18px 0;padding:12px 14px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-size:13px;line-height:1.5}
+.avert b{font-weight:700}
+.ok{margin:12px 18px 0;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:13px;line-height:1.5}
+.ok b{color:var(--accent);font-weight:700}
+.ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.ul li{position:relative;padding-left:16px;font-size:14px;color:var(--ink-2)}
+.ul li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.ul li b{color:var(--ink);font-weight:600}
+/* niveaux : trois segments, jamais un pourcentage */
+.palier{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.palier span{height:6px;border-radius:999px;background:var(--line-2)}
+.palier span.on{background:var(--accent)}
+.palier-l{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:4px}
+.niveaux{display:grid;gap:10px;margin-top:10px}
+.niveau .lb{display:flex;justify-content:space-between;font-size:13px;gap:10px}
+.niveau .lb b{font-weight:600}
+.niveau .lb span{font-size:12px;color:var(--ink-2);white-space:nowrap}
+
+/* ---------- L'alerte « avant le contrôle » ---------- */
+.alerte{margin:12px 18px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:13px 15px}
+.alerte .quand{font-size:12px;font-weight:600;color:var(--accent)}
+.alerte h2{font-family:var(--display);font-size:18px;margin-top:3px}
+.alerte p{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.alerte .faits{display:flex;gap:16px;margin-top:10px}
+.alerte .fait b{display:block;font-family:var(--display);font-size:24px;line-height:1;font-weight:400}
+.alerte .fait span{font-size:12px;color:var(--ink-2)}
+.alerte .fait.neuf b{color:var(--accent)}
+
+/* ---------- La feuille : le bulletin de mémoire ---------- */
+.paper{margin:10px 18px 0;background:var(--paper);border:1px solid var(--paper-line);border-radius:8px;padding:14px 16px 12px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 27px,var(--paper-line) 27px 28px);background-position:0 44px}
+.paper .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.paper .ph b{font-family:var(--display);font-size:17px;font-weight:400}
+.paper .ph span{font-size:11px;color:var(--ink-2)}
+.paper table{width:100%;border-collapse:collapse;font-size:13.5px}
+.paper td{padding:4px 0;vertical-align:baseline;line-height:20px}
+.paper td.n{text-align:right;font-family:var(--display);font-size:16px;width:34px}
+.paper td.d{color:var(--ink-2);font-size:12px;text-align:right;width:84px;white-space:nowrap;padding-left:12px}
+.paper .qui-ecrit{margin-top:10px;font-size:12px;color:var(--ink-2)}
+.paper .appr{margin-top:4px;font-family:var(--hand-font);font-size:20px;line-height:1.25;color:var(--hand);transform:rotate(-.6deg)}
+.paper .sig{font-size:12px;color:var(--ink-2);margin-top:8px}
+
+/* ---------- Objectifs ---------- */
+.obj{margin:10px 18px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.obj .t{display:flex;align-items:flex-start;gap:10px}
+.obj .t h3{flex:1;font-size:15px;font-weight:600;line-height:1.3}
+.obj .preuve{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.obj .preuve b{color:var(--ink);font-weight:600}
+
+/* ---------- Le chat ---------- */
+.fil{padding:6px 18px 12px;display:grid;gap:14px}
+.jour{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink-2)}
+.jour::before,.jour::after{content:"";height:1px;background:var(--line);flex:1}
+.msg{display:grid;gap:5px}
+.msg.toi{justify-items:end}
+.qui{font-size:11px;font-weight:600;color:var(--ink-2)}
+.bulle{padding:11px 13px;border-radius:16px;font-size:14px;line-height:1.55;max-width:300px}
+.toi .bulle{background:var(--accent);color:var(--on-accent);border-bottom-right-radius:6px}
+.ia .bulle{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bulle p + p{margin-top:9px}
+.bulle strong{font-weight:650}
+.calc{font:500 12.5px/1.7 var(--mono);white-space:pre-wrap;margin:9px 0;padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+.sign{color:var(--prof);font-weight:700}
+.rappel{margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:13px;line-height:1.5;color:var(--ink);display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px}
+.rappel svg{width:15px;height:15px;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rappel b{font-weight:650}
+/* la copie est un dessin de papier : elle reste claire même en mode sombre */
+.copie{width:100%;padding:11px 12px 9px;border-radius:12px;background:#FFFEFA;border:1px solid #E7E1CF;font-size:11.5px;color:#3A3D44}
+.copie .ent{display:flex;justify-content:space-between;font-size:10px;color:#7A7E86;letter-spacing:.04em;margin-bottom:7px}
+.copie .q{display:flex;gap:6px;font:500 11.5px/1.5 var(--mono)}
+.copie .q em{font-style:normal;color:#8A8E96;flex:0 0 20px}
+.copie .ko{color:#C8422F;font-weight:700}
+.copie .lg{height:1px;background:#E4E0D6;margin:6px 0}
+.copie .marge{font-family:var(--hand-font);font-size:15px;color:#C8422F;text-align:right;margin-top:6px}
+.copie .lu{margin-top:8px;padding-top:7px;border-top:1px dashed #E7E1CF;font-size:10px;color:#8A5610;font-weight:600}
+.livre{padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;color:var(--ink-2);margin:8px 0 2px}
+.livre b{color:var(--ink);font-weight:600}
+.points{display:flex;gap:5px;padding:14px 16px}
+.points i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:pt 1.2s infinite}
+.points i:nth-child(2){animation-delay:.16s}.points i:nth-child(3){animation-delay:.32s}
+@keyframes pt{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.maj{display:inline-flex;align-items:center;gap:7px;justify-self:start;padding:6px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600}
+.maj svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.saisie{position:sticky;bottom:0;background:var(--bg);padding:8px 18px 12px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.saisie .rond{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2);background:var(--surface)}
+.saisie .rond svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.saisie .rond.plein{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.saisie .champ{height:44px;display:flex;align-items:center;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.toast{position:absolute;left:18px;right:18px;bottom:128px;z-index:6;background:var(--ink);color:var(--bg);font-size:13px;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.tip{position:absolute;z-index:7;max-width:220px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;padding:7px 9px;border-radius:8px;pointer-events:none;opacity:0;transform:translate(-50%,-110%);transition:opacity .12s}
+.tip.on{opacity:1}
+
+/* ---------- Graphiques ---------- */
+.viz{margin:0}
+.viz svg{width:100%;height:auto;display:block;overflow:visible}
+.viz .grid{stroke:var(--line);stroke-width:1}
+.viz .grid-poly{fill:none;stroke:var(--line);stroke-width:1}
+.viz .tick{font-size:10.5px;fill:var(--ink-2)}
+.viz .lbl{font-size:10.5px;fill:var(--ink-2)}
+.viz .val{font-size:12px;font-weight:600;fill:var(--ink)}
+.viz .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.viz .area{fill:var(--accent);fill-opacity:.10}
+.viz .poly{fill:var(--accent);fill-opacity:.14;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.viz .dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.viz .hit{fill:transparent}
+.viz .pt:hover .dot,.viz .pt:focus .dot{fill:var(--ink)}
+.tbl{margin-top:8px;font-size:12px;color:var(--ink-2)}
+.tbl summary{cursor:pointer;color:var(--accent);font-weight:600;padding:12px 0;min-height:44px;display:flex;align-items:center}
+.tbl table{width:100%;border-collapse:collapse;margin-top:2px}
+.tbl td,.tbl th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line-2);font-weight:400}
+.tbl th{color:var(--ink-2);font-size:11px}
+.hbars{display:grid;gap:9px}
+.hb{display:grid;grid-template-columns:118px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:13px}
+.hl{color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ht{height:10px;border-radius:999px;background:var(--line-2);overflow:hidden}
+.ht i{display:block;height:100%;background:var(--accent);border-radius:0 999px 999px 0}
+.hv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.carte-chap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tuile{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-align:left;min-height:44px}
+.tuile .ti{grid-row:1/3;width:22px;height:22px;border-radius:8px;display:grid;place-items:center}
+.tuile .ti svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tuile .tt{font-size:13px;font-weight:600;line-height:1.2}
+.tuile .ts{font-size:11px;color:var(--ink-2)}
+.tuile.solide{background:var(--good-soft)} .tuile.solide .ti{background:var(--good);color:var(--on-status)}
+.tuile.fragile{background:var(--warn-soft)} .tuile.fragile .ti{background:var(--warn);color:var(--on-status)}
+.tuile.revoir{background:var(--red-soft)} .tuile.revoir .ti{background:var(--red);color:var(--on-status)}
+.tuile.pasvu .ti{background:var(--line);color:var(--ink-2)}
+.cal-wrap{overflow-x:auto;scrollbar-width:none}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:3px;width:max-content}
+.cal i{display:block;width:14px;height:14px;border-radius:3px;background:var(--line-2)}
+.cal i.l1{background:var(--seq-1)} .cal i.l2{background:var(--seq-2)} .cal i.l3{background:var(--seq-3)}
+.cal-axis{display:grid;grid-auto-flow:column;grid-auto-columns:17px;font-size:11px;color:var(--ink-2);margin-top:5px;width:max-content}
+/* ---------- Repris de la v1 : thème, élève, note sous la saisie, carnets mis à jour, documents ---------- */
+.bascule{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);flex:none}
+.bascule svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.si-sombre{display:none!important}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .si-clair{display:none!important} :root:not([data-theme="light"]) .si-sombre{display:revert!important} }
+:root[data-theme="dark"] .si-clair{display:none!important}
+:root[data-theme="dark"] .si-sombre{display:revert!important}
+.eleve{padding:6px 18px 0;font-size:12px;color:var(--ink-3)}
+.intro-m{display:none}
+.saisie .sous-saisie{grid-column:1/-1;font-size:11px;line-height:1.4;color:var(--ink-3);text-align:center}
+.chapo{padding:8px 18px 0;font-size:13px;color:var(--ink-2)}
+.source{margin:10px 18px 0;font-size:12px;line-height:1.5;color:var(--ink-3)}
+.list a.item{text-decoration:none;color:inherit}
+.item .ic.num{font-family:var(--display);font-size:16px}
+.item .maj-txt{display:none;color:var(--accent);font-weight:600}
+.item.frais .maj-txt{display:inline}
+.item.frais .g{color:var(--accent)}
+.item.frais{animation:frais 1.9s ease 2}
+@keyframes frais{0%,100%{box-shadow:inset 0 0 0 0 var(--accent)}40%{box-shadow:inset 4px 0 0 0 var(--accent)}}
+.vient{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.vient::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.card p.vient{color:var(--accent);font-size:11.5px;font-weight:600;margin-top:0}
+.ligne-avenir{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.ligne-avenir span{font-size:12px;color:var(--ink-2);padding:5px 10px;border:1px dashed color-mix(in srgb,var(--ink-3) 55%,transparent);border-radius:999px}
+@keyframes monte{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.niveaux.anim .palier span.on{transform-origin:left center;animation:monte .5s cubic-bezier(.22,.61,.36,1) both}
+.niveaux.anim .palier span.on:nth-child(2){animation-delay:.12s}
+.niveaux.anim .palier span.on:nth-child(3){animation-delay:.24s}
+@media (max-width:900px){
+  .intro-m{display:block;padding:8px 18px 0}
+  .intro-m p{font-size:13.5px;color:var(--ink-2)}
+  .intro-m .act{margin-top:8px}
+  .sous-saisie .large{display:none}
+  /* tablette tenue debout : une colonne lisible, pas des cartes de 700 px de large */
+  .screen > section{max-width:600px;margin-inline:auto}
+}
+
+/* ---------- Progrès : le choix de la matière, la liste des matières, points forts + suggestion, objectif ajouté ---------- */
+.matiere{padding:10px 18px 0}
+.matiere label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.matiere .sel{position:relative}
+.matiere select{appearance:none;-webkit-appearance:none;width:100%;height:48px;padding:0 44px 0 14px;border:1px solid color-mix(in srgb,var(--ink-3) 60%,transparent);border-radius:12px;background:var(--surface);color:var(--ink);font:600 16px/1.2 var(--body);cursor:pointer}
+.matiere .sel svg{position:absolute;right:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--ink-2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat-tete{padding:12px 18px 0;font-size:13px;color:var(--ink-2)}
+.mats{display:grid;margin-top:8px}
+.mat{display:grid;grid-template-columns:96px minmax(0,1fr) auto 18px;align-items:center;column-gap:8px;row-gap:3px;width:100%;min-height:54px;padding:7px 0;border-bottom:1px solid var(--line-2);text-align:left}
+.mat:last-child{border-bottom:0}
+.mat .mn{font-size:13.5px;font-weight:600}
+.mat .mv{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mat .ms{grid-column:1/-1;font-size:12px;color:var(--ink-2)}
+.mat .chev{width:18px;height:18px;stroke:var(--ink-3);fill:none;stroke-width:2}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 18px 0}
+.duo .card{margin:0;padding:12px;display:flex;flex-direction:column}
+.duo .card h3{font-size:14px}
+.duo .card p{font-size:13px}
+.duo .card p.tag{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--accent);margin-top:0}
+.duo .ul{gap:6px}
+.duo .ul li{font-size:13px}
+.duo .act{margin-top:auto;padding-top:10px}
+.duo .btn{width:100%;height:auto;min-height:44px;padding:6px 8px;text-align:center;line-height:1.2}
+.card.sugg{border-color:var(--accent)}
+.obj-ajout{margin:10px 18px 0}
+.obj-ajout > .btn{width:100%}
+.obj-ajout form{background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:13px 15px}
+.obj-ajout label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.obj-ajout input{width:100%;height:48px;padding:0 14px;border:1px solid color-mix(in srgb,var(--ink-3) 60%,transparent);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px/1.2 var(--body)}
+.obj-ajout input::placeholder{color:var(--ink-3);opacity:1}
+.idees{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.idees .chip{height:44px}
+/* un graphique respire sous sa légende */
+.card > .viz,.card > .carte-chap,.card > .cal-wrap{margin-top:10px}
+@media (max-width:359px){ .duo{grid-template-columns:minmax(0,1fr)} }
+</style>
+<style>body{padding-top:34px!important}.phone{height:min(810px,calc(100dvh - 98px))!important}.phone-wrap{top:50px!important}@media(max-width:900px){.phone{height:calc(100dvh - 34px)!important}}html,body{height:auto}</style>
+</head>
+<body>
+<div id="kbar" style="position:fixed;top:0;left:0;right:0;height:34px;z-index:2147483000;background:#0b1430;color:#fff;font:13px/34px -apple-system,system-ui,'Segoe UI',Arial,sans-serif;display:flex;gap:14px;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">Konscio · demo · For example: every company, person and figure here is invented</span><a href="../../" style="color:#fff;margin-left:auto;text-decoration:underline;flex:none">← All learning demos</a></div>
+<div class="stage">
+  <aside class="pitch">
+    <div class="kicker">Mockup · October 2026 · invented pupil, no AI connected, nothing is live</div>
+    <h1>The private tutor who remembers everything.</h1>
+    <p class="lead">Inès photographs her test, the app goes back over her mistakes only — and keeps them in memory. Two days before the next test, the app comes to find her with what it knows about her. From the start of secondary school to after the final exams.</p>
+
+    <h2>What the demo shows</h2>
+    <ul class="tour">
+      <li><span class="n">1</span><span><b>Before the test, not after.</b> Friday, maths test. On Wednesday evening the app reminds her that the sign mistake came back on Tuesday and goes back over the exercise her teacher set. <button class="chip" data-go="home">View</button></span></li>
+      <li><span class="n">2</span><span><b>The paper.</b> Inès photographs her marked test; the app goes back over the two wrong questions only, with the method that works for her. <button class="chip" data-demo="copie">Play</button></span></li>
+      <li><span class="n">3</span><span><b>Revision.</b> The exercise comes from the textbook, chosen by the teacher; the answer key at the back says right or wrong; the app looks for where it broke. <button class="chip" data-demo="revision">Play</button></span></li>
+      <li><span class="n">4</span><span><b>Progress, in facts.</b> All subjects at a glance, or just one: in maths, the curve of sign mistakes — 5, 4, 4, 3, 3 —, the chapter map, the marks lost by cause. And a suggestion from Ardoz, drawn from her strengths. <button class="chip" data-go="progres">View</button></span></li>
+      <li><span class="n">5</span><span><b>Goals.</b> Chosen by Inès — she adds one whenever she likes —, met or upcoming, each linked to the sessions that prove it. Steps, not points. <button class="chip" data-go="progres-objectifs">View</button></span></li>
+      <li><span class="n">6</span><span><b>The memory report.</b> Seven notebooks on one sheet that she can read, correct or erase — methods, ideas, questions for her teachers, guidance, economics. <button class="chip" data-go="carnets">View</button></span></li>
+      <li><span class="n">7</span><span><b>My guidance.</b> Careers that suit her, the courses that lead there, and where she stands to get there. Leads, never a decision. <button class="chip" data-go="orientation">View</button></span></li>
+      <li><span class="n">8</span><span><b>Parents and trust.</b> A weekly summary — never the conversations. French AI, data kept in France. <button class="chip" data-go="plus">View</button></span></li>
+    </ul>
+
+    <h2>What it is not</h2>
+    <p class="lead" style="font-size:15px;margin-bottom:14px">It is not Parcoursup (the French university application platform), and it will not replace it. It will replace neither the teacher nor the careers counsellor: the teacher chooses the exercise, the book judges, the app explains and remembers. The app will not grade anyone, rank anyone, or predict any mark.</p>
+
+    <h2>Honesty</h2>
+    <p class="note">Inès is an invented pupil: no data, no real paper, no real pupil's name. The paper is drawn, never photographed. Every chart is an invented count of sessions and papers — never a forecast. No salary or job-market figure is shown. Everything is in the future tense: the application does not exist.</p>
+  </aside>
+
+  <div class="phone-wrap"><div class="phone"><div class="app" id="app">
+    <div class="screen" id="screen">
+
+      <!-- ===== Accueil ===== -->
+      <section id="v-home">
+        <div class="brand">
+          <h1><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M3.5 19.5 10.8 3h2.4l7.3 16.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M6.5 19.5c2.2-2 4-2.2 5.5-1.1 1.5-1.1 3.3-.9 5.5 1.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Ardoz</h1>
+          <span class="year">mockup</span>
+          <button class="bascule js-theme" type="button" aria-label="Change theme, light or dark">
+            <svg class="si-clair" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="si-sombre" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M6.5 6.5 5 5M19 19l-1.5-1.5M6.5 17.5 5 19M19 5l-1.5 1.5"/></svg>
+          </button>
+        </div>
+        <span class="fictif">Inès, invented pupil — no AI connected</span>
+        <p class="eleve">Year 12 · specialisms: maths, economics, history &amp; politics</p>
+        <div class="intro-m">
+          <p>Mockup of an app for secondary-school pupils: the private tutor who remembers everything.</p>
+          <div class="act"><button class="btn primary sm" type="button" data-demo="copie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg><span class="lancer-l">Play the demo</span></button><button class="btn ghost sm" type="button" data-go="plus-visite">The tour</button></div>
+        </div>
+
+        <div class="alerte" id="alerte">
+          <div class="quand">Wednesday 7 October, evening · in two days</div>
+          <h2>Friday: maths test, inequalities and derivatives</h2>
+          <p>The sign mistake when a term changes sides came back on Tuesday. It is going down, but it has not sunk in yet.</p>
+          <div class="faits" id="faits"><div class="fait"><b>5</b><span>on 17 Sept</span></div><div class="fait"><b>3</b><span>Tuesday</span></div></div>
+          <div class="act"><button class="btn primary sm" data-demo="revision">Revise this with the app</button><button class="btn ghost sm" data-go="carnet-questions">The questions for Ms Martin</button></div>
+        </div>
+
+        <div class="row between" style="padding:14px 18px 2px">
+          <div class="muted">The conversation · 16 sessions</div>
+          <button class="btn ghost sm" id="lancer" data-demo="copie"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg><span class="lancer-l">Play the demo</span></button>
+        </div>
+        <div class="fil" id="fil" role="log" aria-live="polite">
+          <p class="jour">Thursday 24 September</p>
+          <div class="msg ia"><span class="qui">Ardoz (AI)</span><div class="bulle">
+            <p>You told me derivatives felt “mechanical but meaningless”. We went back to the rate of change with your scooter-speed example, and you found the slope on your own.</p>
+            <p>I am noting the method: <strong>start from a concrete example, then the formula.</strong></p></div></div>
+          <p class="jour" id="aujourdhui">Wednesday 7 October, evening</p>
+        </div>
+        <div class="saisie">
+          <button class="rond" data-demo="copie" aria-label="Photograph a paper"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1l1.2-2h6.6L16.5 6h1A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+          <button class="champ" data-demo="copie">Write, or photograph your paper…</button>
+          <button class="rond plein" data-demo="copie" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg></button>
+          <p class="sous-saisie">Mockup: typing is not active, it starts the demo.<span class="large"> In the app: French AI, data hosted in France.</span></p>
+        </div>
+      </section>
+
+      <!-- ===== Progrès ===== -->
+      <section id="v-progres" hidden>
+        <div class="brand"><h1>Progress</h1><span class="year">demo · invented pupil · no AI connected</span></div>
+        <div class="matiere">
+          <label for="matiere">Choose your subject</label>
+          <div class="sel">
+            <select id="matiere">
+              <option value="toutes">All subjects</option>
+              <optgroup label="Your specialisms">
+                <option value="maths">Maths</option>
+                <option value="ses">Economics</option>
+                <option value="hggsp">History &amp; politics</option>
+              </optgroup>
+              <optgroup label="Core subjects">
+                <option value="francais">French</option>
+                <option value="histgeo">History &amp; geography</option>
+                <option value="anglais">English</option>
+                <option value="espagnol">Spanish</option>
+                <option value="enssci">Science</option>
+              </optgroup>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div id="progres-corps"></div>
+
+        <div class="sec" id="progres-objectifs"><h2>Goals</h2><p class="sub">You choose them. Met, in progress or upcoming — each with the sessions that prove it.</p></div>
+        <div class="obj-ajout">
+          <button class="btn ghost" type="button" id="obj-ouvrir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>Add a goal</button>
+          <form id="obj-form" hidden novalidate>
+            <label for="obj-texte">Your goal, in your own words</label>
+            <input id="obj-texte" type="text" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="E.g. finish my homework the night before">
+            <div class="idees">
+              <button type="button" class="chip" data-idee="Finish my homework the night before">Finish my homework the night before</button>
+              <button type="button" class="chip" data-idee="Recite out loud before every test">Recite before every test</button>
+              <button type="button" class="chip" data-idee="Three economics sessions this month">Three economics sessions this month</button>
+            </div>
+            <div class="act"><button class="btn primary sm" type="submit">Add</button><button class="btn ghost sm" type="button" id="obj-annuler">Cancel</button></div>
+            <p class="tiny" style="margin-top:10px">Mockup: your goal stays on this device, nothing is sent.</p>
+          </form>
+        </div>
+        <div id="obj-perso"></div>
+        <div class="obj"><div class="t"><h3>No sign mistakes in Friday's test</h3><span class="status acc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>in progress</span></div>
+          <p class="preuve"><b>Step reached on Tuesday 6 Oct.</b> — at the end of the session, three exercises right in a row. What is left: the test without the mistake.</p>
+          <div class="palier"><span class="on"></span><span class="on"></span><span></span></div><div class="palier-l"><span>to review</span><span>shaky</span><span>solid</span></div></div>
+        <div class="obj"><div class="t"><h3>Ask Ms Martin a question every week</h3><span class="status good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.5 9.5 18 19 6.5"/></svg>met</span></div>
+          <p class="preuve"><b>3 weeks out of 3</b> — 18 Sept, 25 Sept and 2 Oct. This week's questions are ready.</p></div>
+        <div class="obj"><div class="t"><h3>Read the instructions to the end</h3><span class="status good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.5 9.5 18 19 6.5"/></svg>met</span></div>
+          <p class="preuve"><b>Since 1 Oct.</b> — economics test: three questions out of three answered, the back of the page included.</p></div>
+        <div class="obj"><div class="t"><h3>One career lead per term</h3><span class="status good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.5 9.5 18 19 6.5"/></svg>met</span></div>
+          <p class="preuve"><b>Actuarial work, on 24 Sept</b> — from a question you asked. Two more leads in My guidance.</p>
+          <div class="act"><button class="btn ghost sm" type="button" data-go="orientation">See the leads</button></div></div>
+        <div class="obj" style="margin-bottom:18px"><div class="t"><h3>Understand conditional probability before January</h3><span class="status neutre">upcoming</span></div>
+          <p class="preuve">The chapter has not been taught in class yet. The app will offer it when it arrives.</p>
+          <div class="palier"><span></span><span></span><span></span></div><div class="palier-l"><span>to review</span><span>shaky</span><span>solid</span></div></div>
+        <div class="ok" style="margin:0 18px 18px"><b>No points, no ranking.</b> A goal is met with dated facts, and you choose them. Nobody is compared with anybody.</div>
+      </section>
+
+      <!-- ===== Carnets ===== -->
+      <section id="v-carnets" hidden>
+        <div class="brand"><h1>Notebooks</h1><span class="year">demo · invented pupil · what the app remembers</span></div>
+        <div class="paper">
+          <div class="ph"><b>Inès — memory report</b><span>16 sessions</span></div>
+          <table>
+            <tr><td>Points to work on</td><td class="n">2</td><td class="d">reviewed Tuesday</td></tr>
+            <tr><td>Strengths</td><td class="n">2</td><td class="d">1 Oct</td></tr>
+            <tr><td>Methods that work</td><td class="n">4</td><td class="d">Tuesday</td></tr>
+            <tr><td>My ideas and wishes</td><td class="n">4</td><td class="d">Tuesday</td></tr>
+            <tr><td>Questions for my teachers</td><td class="n">5</td><td class="d">2 ready</td></tr>
+            <tr><td>My guidance</td><td class="n">3</td><td class="d">leads</td></tr>
+            <tr><td>Economics</td><td class="n">1</td><td class="d">card / week</td></tr>
+          </table>
+          <p class="qui-ecrit">Comment written by the app, not by a teacher — from the sessions:</p>
+          <p class="appr">You read a chart and draw a conclusion from it, not just a description. The sign when a term changes sides: shaky, it is your only blind spot.</p>
+          <p class="sig">You can correct or erase every line.</p>
+        </div>
+        <div class="sec"><h2>Open a notebook</h2><p class="sub">Every line can be corrected or erased. It is your memory, not the app's.</p></div>
+        <div class="list" id="liste-carnets"></div>
+        <div class="ok" style="margin-bottom:18px"><b>Before the final exams:</b> the app will go back over what slipped during the year — even if forgotten — and will not make you revise what is already secure.</div>
+      </section>
+
+      <!-- ===== Détail d'un carnet ===== -->
+      <section id="v-carnet" hidden>
+        <div class="topbar"><button class="back" data-go="carnets" aria-label="Back to notebooks"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="carnet-titre">Notebook</h2></div>
+        <span class="fictif">demo · invented pupil</span>
+        <div id="carnet-corps"></div>
+      </section>
+
+      <!-- ===== Orientation ===== -->
+      <section id="v-orientation" hidden>
+        <div class="brand"><h1>My guidance</h1><span class="year">demo · invented pupil · leads</span></div>
+        <p class="muted" style="padding:0 18px">Built on sixteen sessions: what you like, what you do well, what you said you want. Reasoned leads — never a decision.</p>
+        <div class="kpis">
+          <div class="kpi"><div class="v">3</div><div class="l">career leads that suit you</div></div>
+          <div class="kpi"><div class="v">2</div><div class="l">skills already solid out of four</div></div>
+        </div>
+        <div class="card"><div class="row between"><h3>Actuarial work / insurance pricing</h3><span class="status acc">fits her profile</span></div>
+          <p>On 24 Sept you asked how an insurer sets its prices. That is exactly this job: statistics applied to risk, and teamwork — you had said you did not want a job where you never see anyone.</p>
+          <p class="tiny" style="margin-top:8px"><b>The route:</b> maths + economics up to the final exams, then a maths degree or preparatory classes, then a course recognised by the Institut des actuaires (five years of study). The official careers-service sheet for the job will be linked here, with its date.</p></div>
+        <div class="card"><div class="row between"><h3>Data analyst / economic studies</h3><span class="status acc">fits her profile</span></div>
+          <p>You already do the hardest part of the job: reading a chart and drawing a conclusion from it, not just describing it.</p>
+          <p class="tiny" style="margin-top:8px"><b>The route:</b> a BUT in data science (a three-year vocational degree), a MIASHS degree (maths and social sciences), an economics and management degree. Official careers sheets and Parcoursup pages linked here.</p></div>
+        <div class="card"><h3>Management accounting</h3><p>A job where your two strengths are used every day. Worth knowing about, even if you have never mentioned it.</p>
+          <p class="tiny" style="margin-top:8px"><b>The route:</b> a BUT in business administration, an economics and management degree, business school.</p></div>
+        <div class="card" data-cle="orientation"><h3>To get there, here is where you stand</h3><p class="date">Three levels, from sixteen sessions — it is not a mark</p>
+          <div class="niveaux">
+            <div class="niveau"><div class="lb"><b>Reading charts</b><span>solid</span></div><div class="palier"><span class="on"></span><span class="on"></span><span class="on"></span></div></div>
+            <div class="niveau"><div class="lb"><b>Percentages, rates of change</b><span>solid</span></div><div class="palier"><span class="on"></span><span class="on"></span><span class="on"></span></div></div>
+            <div class="niveau"><div class="lb"><b>Algebra, signs</b><span>shaky</span></div><div class="palier"><span class="on"></span><span class="on"></span><span></span></div></div>
+            <div class="niveau"><div class="lb"><b>Probability</b><span>not taught yet</span></div><div class="palier"><span></span><span></span><span></span></div></div>
+          </div></div>
+        <div class="avert"><b>These are only leads.</b> The app will not steer anyone: it will give reasons, cite its sources, and you and your family will choose. Nothing to do with Parcoursup — no application made in your place. Job prospects will come from public sheets (ONISEP, Parcoursup, France Travail), with their source and date.</div>
+        <p class="source" style="margin-bottom:18px">Mockup: the levels are invented for the example. In the app, no job data will be shown without its source and date.</p>
+      </section>
+
+      <!-- ===== Plus ===== -->
+      <section id="v-plus" hidden>
+        <div class="brand"><h1>More</h1><span class="year">demo · invented pupil · parents, trust, settings</span></div>
+        <div class="sec"><h2>What your parents receive</h2><p class="sub">One summary a week. Never your conversations.</p></div>
+        <div class="card"><h3>Last week's summary</h3><p class="date">28 September – 4 October · read by you before it is sent</p><p>Three sessions: two of maths, one of economics. In maths, the sign mistake came back on 1 October — 3 times, against 5 on 17 September. In economics, the instructions were read to the end in the 1 October test: it was a goal, and it is met. Three goals out of five are met.</p>
+          <p class="tiny" style="margin-top:8px">This summary contains only counts and dates. Never what you wrote.</p></div>
+        <div class="sec"><h2>Trust</h2><p class="sub">Commitments in the future tense — the app does not exist yet.</p></div>
+        <div class="list">
+          <div class="item"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4.2 8-10.2V5.2L12 2.4 4 5.2v6.6C4 17.8 12 22 12 22z"/></svg></div><div class="grow"><span class="name">French AI</span><span class="meta">Target model: Mistral — no agreement to date. It is the provider we would like to connect.</span></div></div>
+          <div class="item"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM4 11h16M8 7V4h8v3"/></svg></div><div class="grow"><span class="name">Data in France</span><span class="meta">It will be hosted with a French provider certified (SecNumCloud) by the national cybersecurity agency. The model could run on that server.</span></div></div>
+          <div class="item"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.5 9.5 18 19 6.5"/></svg></div><div class="grow"><span class="name">No resale, no ads</span><span class="meta">Under 15: your agreement and your parents'. You will stay in control of your memory: read it, correct it, erase it.</span></div></div>
+        </div>
+        <div class="card flat" style="margin:14px 18px 0"><h3>What we will never do</h3>
+          <ul class="ul"><li><b>Decide</b> in your place.</li><li><b>Replace</b> the teacher, the careers counsellor, or Parcoursup.</li><li><b>Grade, rank or compare</b> pupils.</li><li><b>Predict</b> a mark.</li><li><b>Do the homework</b> for you: the app revises with you, it hands in nothing for you.</li></ul></div>
+
+        <div class="sec" id="plus-visite"><h2>The tour in eight points</h2><p class="sub">What the demo shows. Each line opens the screen it talks about.</p></div>
+        <div class="list" id="tour-app"></div>
+
+
+        <div class="sec"><h2>Appearance</h2></div>
+        <div class="list">
+          <button class="item js-theme" type="button"><span class="ic"><svg class="si-clair" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="si-sombre" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M6.5 6.5 5 5M19 19l-1.5-1.5M6.5 17.5 5 19M19 5l-1.5 1.5"/></svg></span><span class="grow"><span class="name"><span class="si-clair">Switch to dark theme</span><span class="si-sombre">Switch to light theme</span></span><span class="meta">Your choice is kept on this device.</span></span></button>
+        </div>
+
+        <div class="avert" style="margin-bottom:18px"><b>Ardoz — screen mockup of a project under test, nothing is live.</b> Inès is an invented pupil: no data, no real paper, no real pupil's name. The paper is drawn, never photographed. The charts are invented counts, never a forecast.</div>
+      </section>
+
+    </div>
+    <nav class="tabbar" id="tabs" aria-label="Navigation">
+      <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20H4z"/></svg>Home</button>
+      <button data-go="progres"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg>Progress<span class="badge" id="b-progres"></span></button>
+      <button data-go="carnets"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8"/></svg>Notebooks<span class="badge" id="b-carnets"></span></button>
+      <button data-go="orientation"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 10 10l-1.5 5.5L14 14z"/></svg>Guidance<span class="badge" id="b-orientation"></span></button>
+      <button data-go="plus"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>More</button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="tip" id="tip" role="tooltip"></div>
+  </div></div></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var possede = function(o, k){ return Object.prototype.hasOwnProperty.call(o, k); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var screen = $("#screen"), toast = $("#toast"), tip = $("#tip"), app = $("#app");
+
+  /* ===================== Graphiques : des comptages, un seul axe, un tableau sous chacun ===================== */
+  function courbe(series, label, u, col){
+    u = u || ["mistake","mistakes"]; col = col || "Sign mistakes";
+    var W=320, H=120, px=26, py=16, n=series.length;
+    var max = Math.max(1, Math.max.apply(null, series.map(function(s){ return s.v; })));
+    var X = function(i){ return px + i*(W-2*px)/Math.max(1,n-1); };
+    var Y = function(v){ return H-py - v/max*(H-2*py); };
+    var pts = series.map(function(s,i){ return X(i).toFixed(1)+","+Y(s.v).toFixed(1); }).join(" ");
+    var area = "M"+X(0).toFixed(1)+","+(H-py).toFixed(1)+" L"+pts.replace(/ /g," L")+" L"+X(n-1).toFixed(1)+","+(H-py).toFixed(1)+" Z";
+    var last = series[n-1];
+    var grid = [0, Math.round(max/2), max].filter(function(v,i,a){ return a.indexOf(v)===i; });
+    return '<figure class="viz"><svg viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="'+esc(label)+'">'+
+      grid.map(function(v){ return '<line x1="'+px+'" x2="'+(W-px)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="grid"/><text x="'+(px-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="tick">'+v+'</text>'; }).join("")+
+      '<path d="'+area+'" class="area"/><polyline points="'+pts+'" class="line"/>'+
+      series.map(function(s,i){ return '<g class="pt" tabindex="0" data-tip="'+esc(s.d)+': '+s.v+" "+(s.v>1?u[1]:u[0])+'"><circle cx="'+X(i).toFixed(1)+'" cy="'+Y(s.v).toFixed(1)+'" r="12" class="hit"/><circle cx="'+X(i).toFixed(1)+'" cy="'+Y(s.v).toFixed(1)+'" r="4.5" class="dot"/></g>'; }).join("")+
+      series.map(function(s,i){ return (i===0||i===n-1||i%2===0) ? '<text x="'+X(i).toFixed(1)+'" y="'+(H+12)+'" text-anchor="middle" class="tick">'+esc(s.d)+'</text>' : ""; }).join("")+
+      '<text x="'+X(n-1).toFixed(1)+'" y="'+(Y(last.v)-11).toFixed(1)+'" text-anchor="end" class="val">'+last.v+'</text></svg>'+
+      '<details class="tbl"><summary>View as table</summary><table><tr><th>Session</th><th>'+esc(col)+'</th></tr>'+series.map(function(s){ return '<tr><td>'+esc(s.d)+'</td><td>'+s.v+'</td></tr>'; }).join("")+'</table></details></figure>';
+  }
+  function radar(axes, label, pasvu){
+    /* trois niveaux : 1 = à revoir, 2 = fragile, 3 = solide — jamais un score caché */
+    var W=320, cx=160, cy=108, R=62, n=axes.length, NOM = {1:"to review",2:"shaky",3:"solid"};
+    var pt = function(i,r){ var a=-Math.PI/2 + i*2*Math.PI/n; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; };
+    var ring = function(r){ return axes.map(function(_,i){ return pt(i,r).map(function(x){ return x.toFixed(1); }).join(","); }).join(" "); };
+    var poly = axes.map(function(a,i){ return pt(i,R*a.n/3).map(function(x){ return x.toFixed(1); }).join(","); }).join(" ");
+    return '<figure class="viz"><svg viewBox="0 0 '+W+' 216" role="img" aria-label="'+esc(label)+'">'+
+      [1,2,3].map(function(k){ return '<polygon points="'+ring(R*k/3)+'" class="grid-poly"/>'; }).join("")+
+      axes.map(function(_,i){ var p=pt(i,R); return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" class="grid"/>'; }).join("")+
+      '<polygon points="'+poly+'" class="poly"/>'+
+      axes.map(function(a,i){ var p=pt(i,R*a.n/3); return '<g class="pt" tabindex="0" data-tip="'+esc(a.l)+': '+NOM[a.n]+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="12" class="hit"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5" class="dot"/></g>'; }).join("")+
+      axes.map(function(a,i){ var p=pt(i,80); var anchor = Math.abs(p[0]-cx)<10?"middle":p[0]<cx?"end":"start"; return '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="'+anchor+'" class="lbl">'+esc(a.l)+'</text>'; }).join("")+
+      '</svg><details class="tbl"><summary>View as table</summary><table><tr><th>Skill</th><th>Level</th></tr>'+axes.map(function(a){ return '<tr><td>'+esc(a.l)+'</td><td>'+NOM[a.n]+'</td></tr>'; }).join("")+(pasvu ? '<tr><td>'+esc(pasvu)+'</td><td>not taught yet</td></tr>' : '')+'</table></details></figure>';
+  }
+  function carte(chapitres){
+    var ic = { solide:'<svg viewBox="0 0 24 24"><path d="M5 13.5 9.5 18 19 6.5"/></svg>', fragile:'<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>', revoir:'<svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4M4 14a8 8 0 0 0 14 4"/></svg>', pasvu:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>' };
+    var nom = { solide:"solid", fragile:"shaky", revoir:"to review", pasvu:"not taught yet" };
+    return '<div class="carte-chap">'+chapitres.map(function(c){
+      var open = c.go ? '<button data-go="'+c.go+'"' : '<div tabindex="0"', close = c.go ? '</button>' : '</div>';
+      return open+' class="tuile '+c.s+'" data-tip="'+esc(c.t)+' — '+nom[c.s]+(c.r?" · "+esc(c.r):"")+'"><span class="ti">'+ic[c.s]+'</span><span class="tt">'+esc(c.t)+'</span><span class="ts">'+nom[c.s]+'</span>'+close; }).join("")+'</div>'+
+      '<details class="tbl"><summary>View as table</summary><table><tr><th>Chapter</th><th>State</th><th>Why</th></tr>'+chapitres.map(function(c){ return '<tr><td>'+esc(c.t)+'</td><td>'+nom[c.s]+'</td><td>'+esc(c.r||"")+'</td></tr>'; }).join("")+'</table></details>';
+  }
+  function calendrier(semaines, mois){
+    var J = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], cells = [], total = 0;
+    semaines.forEach(function(w,wi){ w.forEach(function(v,d){ v = v||0; total += v; cells.push('<i class="l'+Math.min(3,v)+'" data-tip="'+J[d]+', week '+(wi+1)+': '+(v?v+(v>1?" sessions":" session"):"none")+'"></i>'); }); });
+    return '<div class="cal-wrap"><div class="cal" role="img" aria-label="'+total+' sessions over '+semaines.length+' weeks, one square per day">'+cells.join("")+'</div></div>'+
+      '<div class="cal-axis">'+mois.map(function(m){ return '<span>'+esc(m)+'</span>'; }).join("")+'</div>'+
+      '<details class="tbl"><summary>View as table</summary><table><tr><th>Week</th><th>Sessions</th></tr>'+semaines.map(function(w,i){ return '<tr><td>'+(i+1)+'</td><td>'+w.reduce(function(a,b){ return a+(b||0); },0)+'</td></tr>'; }).join("")+'</table></details>';
+  }
+  function barres(items){
+    var max = Math.max(1, Math.max.apply(null, items.map(function(i){ return i.v; })));
+    return '<figure class="viz"><div class="hbars">'+items.map(function(i){ return '<div class="hb" tabindex="0" data-tip="'+esc(i.l)+': '+i.v+(i.v>1?" marks":" mark")+' — '+esc(i.d)+'"><span class="hl">'+esc(i.l)+'</span><span class="ht"><i style="width:'+(i.v/max*100).toFixed(1)+'%"></i></span><span class="hv">'+i.v+' mark'+(i.v>1?"s":"")+'</span></div>'; }).join("")+'</div>'+
+      '<details class="tbl"><summary>View as table</summary><table><tr><th>Cause</th><th>Marks lost</th><th>From</th></tr>'+items.map(function(i){ return '<tr><td>'+esc(i.l)+'</td><td>'+i.v+'</td><td>'+esc(i.d)+'</td></tr>'; }).join("")+'</table></details></figure>';
+  }
+
+  /* ===================== Progrès : matière par matière, ou toutes ensemble =====================
+     Données fictives d'Inès — aujourd'hui : mercredi 7 oct. 2026. Seize séances depuis la rentrée :
+     maths 9 (3, 8, 17, 22, 24, 29 sept., 1er, 6, 7 oct.) · SES 4 (5, 10, 15 sept., 2 oct.) ·
+     français 1 (12 sept.) · histoire-géographie 1 (18 sept.) · anglais 1 (25 sept.).
+     Tout est un comptage : jamais une note prédite, jamais un score global par matière. */
+  var SIGNES = [{d:"17 Sept",v:5},{d:"22 Sept",v:4},{d:"24 Sept",v:4},{d:"1 Oct",v:3},{d:"6 Oct",v:3}];
+  function bouton(cls, attr, txt){ return '<button class="btn '+cls+' sm" type="button" '+attr+'>'+txt+'</button>'; }
+  var MATIERES = {
+    maths: { nom:"Maths", court:"Maths", min:"maths", seances:9,
+      courbe:{ t:"The sign mistake, session after session", s:"Mistakes counted in the sessions that had an equation or an inequality — the cause that costs you the most.", serie:SIGNES, u:["mistake","mistakes"], col:"Sign mistakes", label:"Sign mistakes per maths session", act:bouton("primary", 'data-demo="revision"', "Revise this") },
+      chapitres:[{t:"Quadratics",s:"solide",r:"Test no. 1, 17 Sept"},{t:"Derivatives",s:"solide",r:"session of 24 Sept"},{t:"Inequalities",s:"fragile",r:"signs, 3 mistakes on Tuesday",go:"carnet-travailler"},{t:"Sequences",s:"revoir",r:"1 exercise right out of 3, on 29 Sept"},{t:"Conditional prob.",s:"pasvu"},{t:"Trigonometry",s:"pasvu"}],
+      chapAct:bouton("ghost", 'data-go="carnet-travailler"', "Prepare for Friday"),
+      radar:{ t:"Maths — where you stand", s:"Five skills, three levels. Probability has not been taught yet. It is not a mark.", axes:[{l:"Charts",n:3},{l:"Percentages",n:3},{l:"Writing up",n:2},{l:"Algebra, signs",n:2},{l:"Sequences",n:1}], pasvu:"Probability", label:"Maths: five skills, three levels" },
+      cout:{ s:"Marks lost by cause, counted on your marked papers. In test no. 2, the 5 marks lost came from signs (Q4 and Q7).", items:[{l:"Signs",v:10,d:"tests no. 1 and 2"},{l:"Calculation not rechecked",v:3,d:"test no. 1"}], act:bouton("ghost", 'data-demo="revision"', "Revise this") } },
+    ses: { nom:"Economics", court:"Economics", min:"economics", seances:4,
+      courbe:{ t:"Units forgotten in your calculations", s:"Omissions counted in each of your four economics sessions. On 2 October: none.", serie:[{d:"5 Sept",v:3},{d:"10 Sept",v:2},{d:"15 Sept",v:2},{d:"2 Oct",v:0}], u:["omission","omissions"], col:"Units forgotten", label:"Units forgotten per economics session", act:bouton("ghost", 'data-go="carnet-methodes"', "See your methods") },
+      chapitres:[{t:"Markets and prices",s:"solide",r:"4 exercises right out of 4, on 10 Sept"},{t:"Money",s:"fragile",r:"2 exercises right out of 4, on 2 Oct"},{t:"Socialisation",s:"pasvu"},{t:"Insurance and risk",s:"pasvu"}],
+      chapAct:bouton("ghost", 'data-go="carnet-forts"', "See your strengths"),
+      cout:{ s:"Marks lost by cause, counted on your marked paper from the first economics test.", items:[{l:"Instructions not read",v:3,d:"economics test no. 1"},{l:"Units forgotten",v:2,d:"economics test no. 1"}], act:bouton("ghost", 'data-go="carnet-travailler"', "See your points to work on") } },
+    hggsp: { nom:"History & politics", court:"History & politics", min:"history and politics", seances:0 },
+    francais: { nom:"French", court:"French", min:"French", seances:1, note:{ d:"Saturday 12 September", t:"Text commentary: your two-part plan held up. Each idea was missing a quotation to support it." } },
+    histgeo: { nom:"History & geography", court:"History & geog.", min:"history and geography", seances:1, note:{ d:"Friday 18 September", t:"Revision before the test: the dates stuck better said out loud than reread. It became one of your methods." } },
+    anglais: { nom:"English", court:"English", min:"English", seances:1, note:{ d:"Friday 25 September", t:"Written English: the third-person “s” drops out when the sentence is long. Seen once, not back yet." } },
+    espagnol: { nom:"Spanish", court:"Spanish", min:"Spanish", seances:0 },
+    enssci: { nom:"Science", court:"Science", min:"science", seances:0 }
+  };
+  var ORDRE = ["maths","ses","hggsp","francais","histgeo","anglais","espagnol","enssci"];
+  var COUT_TOUT = [{l:"Signs",v:10,d:"maths, tests no. 1 and 2"},{l:"Calculation not rechecked",v:3,d:"maths, test no. 1"},{l:"Instructions not read",v:3,d:"economics, test no. 1"},{l:"Units forgotten",v:2,d:"economics, test no. 1"}];
+  /* six semaines, du lundi 31 août au dimanche 11 octobre 2026 ; 16 séances au total, aucun dimanche */
+  var CAL = [[0,0,0,1,0,1,0],[0,1,0,1,0,1,0],[0,1,0,1,1,0,0],[0,1,0,1,1,0,0],[0,1,0,1,1,0,0],[0,1,1,0,0,0,0]];
+  var matiere = "toutes";
+  function bloc(titre, sous, corps, act){ return '<div class="card"><h3>'+titre+'</h3><p class="date">'+sous+'</p>'+corps+(act ? '<div class="act">'+act+'</div>' : '')+'</div>'; }
+  /* l'état d'une matière se dit en comptant ses chapitres — pas de note d'ensemble inventée */
+  function resume(m){
+    if(!m.chapitres) return "not tracked yet";
+    var n = { solide:0, fragile:0, revoir:0 }, out = [];
+    m.chapitres.forEach(function(c){ if(possede(n, c.s)) n[c.s]++; });
+    if(n.solide) out.push(n.solide+" solid chapter"+(n.solide > 1 ? "s" : ""));
+    if(n.fragile) out.push(n.fragile+" shaky");
+    if(n.revoir) out.push(n.revoir+" to review");
+    return out.join(" · ");
+  }
+  function rendreProgres(){
+    var h = "", m;
+    if(matiere === "toutes"){
+      var max = Math.max.apply(null, ORDRE.map(function(k){ return MATIERES[k].seances; }));
+      var sans = ORDRE.filter(function(k){ return !MATIERES[k].seances; }).map(function(k){ return MATIERES[k].min; });
+      h += '<div class="kpis"><div class="kpi"><div class="v">16</div><div class="l">sessions since term began</div></div><div class="kpi"><div class="v">6</div><div class="l">active weeks out of 6</div></div></div>';
+      h += bloc("Subject by subject", "Your sessions, and the state of your chapters where there is enough to say. Tap a subject to open it.",
+        '<div class="mats">'+ORDRE.filter(function(k){ return MATIERES[k].seances; }).map(function(k){ m = MATIERES[k];
+          return '<button class="mat" type="button" data-matiere="'+k+'"><span class="mn">'+esc(m.court)+'</span><span class="ht"><i style="width:'+(m.seances/max*100).toFixed(1)+'%"></i></span><span class="mv">'+m.seances+' session'+(m.seances > 1 ? "s" : "")+'</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="ms">'+esc(resume(m))+'</span></button>'; }).join("")+'</div>'+
+        '<p class="tiny" style="margin-top:8px">A curve needs three sessions in a subject. No session yet in '+esc(sans.slice(0, -1).join(", ")+" or "+sans[sans.length-1])+'.</p>');
+      h += '<div class="duo">'+
+        '<div class="card"><h3>Your strengths</h3><ul class="ul"><li><b>Reading a chart</b> and making it speak — economics</li><li><b>Percentages and rates</b> — maths</li></ul><div class="act">'+bouton("ghost", 'data-go="carnet-forts"', "See your strengths")+'</div></div>'+
+        '<div class="card sugg"><p class="tag">Ardoz suggestion · AI</p><p>Given your Year 12 profile and your strengths, you should find out about:</p><ul class="ul"><li>actuarial work</li><li>data analysis</li><li>management accounting</li></ul><div class="act">'+bouton("primary", 'data-go="orientation"', "See in Guidance")+'</div></div>'+
+        '</div>'+
+        '<div class="ok">In <b>Guidance</b>, we can look together at the studies that lead to these careers — a maths degree or MIASHS, a BUT in data science, a BUT in business administration — and the courses you could apply to. These are leads: you choose. <span class="tiny">Mockup: this suggestion is written by hand, no AI is connected.</span></div>';
+      h += bloc("What it cost you this term, all subjects", "Marks lost by cause, counted on your marked papers: two maths tests, one economics test.", barres(COUT_TOUT), bouton("ghost", 'data-demo="revision"', "Revise the signs"));
+      h += bloc("Your sessions since term began", "One square per day, from 31 August to Sunday. We count what was done, we do not punish the rest.", calendrier(CAL, ["Sept","","","","Oct",""]), bouton("ghost", 'data-go="carnets"', "See the notebooks"));
+    } else {
+      m = MATIERES[matiere];
+      if(!m.seances){
+        h += '<div class="card"><h3>No session in '+esc(m.min)+' yet</h3><p>Photograph a paper or ask a question: the first session opens the tracking. It takes three to draw a curve.</p><div class="act">'+bouton("primary", 'data-go="home"', "Go to the conversation")+'</div></div>';
+      } else if(!m.courbe){
+        h += '<div class="card"><h3>One session in '+esc(m.min)+'</h3><p class="date">'+esc(m.note.d)+'</p><p>'+esc(m.note.t)+'</p></div>'+
+          '<div class="ok">No curve yet: it takes three sessions in a subject to draw one. Photograph your next paper to carry on.</div>'+
+          '<div class="card flat"><div class="act" style="margin-top:0">'+bouton("ghost", 'data-go="home"', "Go to the conversation")+bouton("ghost", 'data-matiere="toutes"', "All subjects")+'</div></div>';
+      } else {
+        h += '<p class="mat-tete">'+m.seances+' sessions in '+esc(m.min)+' since term began</p>';
+        h += bloc(m.courbe.t, m.courbe.s, courbe(m.courbe.serie, m.courbe.label, m.courbe.u, m.courbe.col), m.courbe.act);
+        h += bloc("The chapter map", "Solid, shaky, to review — and what has not been taught in class yet.", carte(m.chapitres), m.chapAct);
+        if(m.radar) h += bloc(m.radar.t, m.radar.s, radar(m.radar.axes, m.radar.label, m.radar.pasvu), bouton("ghost", 'data-go="carnet-forts"', "See your strengths"));
+        h += bloc("What it cost you this term", m.cout.s, barres(m.cout.items), m.cout.act);
+      }
+    }
+    $("#progres-corps").innerHTML = h;
+    $("#matiere").value = matiere;
+  }
+  function choisirMatiere(k){ matiere = (k === "toutes" || possede(MATIERES, k)) ? k : "toutes"; rendreProgres(); }
+  /* la courbe des signes change pendant la démo de révision : on la redessine si elle est à l'écran */
+  function dessinerCourbe(){ if(matiere === "maths") rendreProgres(); }
+  rendreProgres();
+  $("#matiere").addEventListener("change", function(){ choisirMatiere(this.value); });
+
+  /* ===================== Objectifs ajoutés par l'élève =====================
+     Ils restent dans le navigateur (localStorage), rien n'est envoyé. Le texte saisi n'est jamais
+     interprété comme du HTML : il est posé avec textContent. */
+  var CLE_OBJ = "ardoz.maquette.objectifs", MAX_OBJ = 5, objectifs = [];
+  try{
+    var brut = JSON.parse(localStorage.getItem(CLE_OBJ) || "[]");
+    if(Array.isArray(brut)) objectifs = brut.filter(function(x){ return typeof x === "string" && x.trim(); }).map(function(x){ return x.trim().slice(0, 90); }).slice(0, MAX_OBJ);
+  }catch(e){}
+  function garderObjectifs(){ try{ localStorage.setItem(CLE_OBJ, JSON.stringify(objectifs)); }catch(e){} }
+  function rendreObjectifs(){
+    var zone = $("#obj-perso"); zone.textContent = "";
+    objectifs.forEach(function(txt, i){
+      var d = document.createElement("div"), t = document.createElement("div"), h3 = document.createElement("h3"), s = document.createElement("span"),
+          p = document.createElement("p"), a = document.createElement("div"), b = document.createElement("button");
+      d.className = "obj"; t.className = "t"; h3.textContent = txt; s.className = "status acc"; s.textContent = "added by you";
+      p.className = "preuve"; p.textContent = "No proof yet. The app will link it to the sessions that move it forward.";
+      a.className = "act"; b.type = "button"; b.className = "btn ghost sm"; b.dataset.retirer = String(i); b.textContent = "Remove";
+      t.appendChild(h3); t.appendChild(s); a.appendChild(b); d.appendChild(t); d.appendChild(p); d.appendChild(a); zone.appendChild(d);
+    });
+  }
+  function formulaireObjectif(ouvert){
+    $("#obj-form").hidden = !ouvert; $("#obj-ouvrir").hidden = ouvert;
+    if(!ouvert){ $("#obj-texte").value = ""; return; }
+    $("#obj-texte").focus({ preventScroll:true });
+    /* le formulaire entier doit tenir au-dessus de la barre d'onglets */
+    var f = $("#obj-form").getBoundingClientRect(), d = f.bottom - screen.getBoundingClientRect().bottom + 12;
+    if(d > 0) defiler(d);
+  }
+  $("#obj-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var txt = $("#obj-texte").value.replace(/\s+/g, " ").trim().slice(0, 90);
+    if(!txt){ dire("Write your goal first"); $("#obj-texte").focus(); return; }
+    if(objectifs.length >= MAX_OBJ){ dire("Five goals of your own is already plenty: remove one first"); return; }
+    objectifs.unshift(txt); garderObjectifs(); rendreObjectifs(); formulaireObjectif(false); dire("Goal added");
+  });
+  rendreObjectifs();
+
+  /* infobulles : au survol et au clavier — jamais la seule façon de lire une valeur */
+  function montrer(el){ tip.textContent = el.dataset.tip; var r = app.getBoundingClientRect(), b = el.getBoundingClientRect(); tip.style.left = (b.left - r.left + b.width/2)+"px"; tip.style.top = (b.top - r.top)+"px"; tip.classList.add("on"); }
+  app.addEventListener("pointerover", function(e){ var el = e.target.closest("[data-tip]"); if(el) montrer(el); });
+  app.addEventListener("pointerout", function(e){ if(e.target.closest("[data-tip]")) tip.classList.remove("on"); });
+  app.addEventListener("focusin", function(e){ var el = e.target.closest("[data-tip]"); if(el) montrer(el); });
+  app.addEventListener("focusout", function(){ tip.classList.remove("on"); });
+
+  /* ===================== Thème (même clé de stockage que la v1) ===================== */
+  var CLE = "ardoz.maquette.theme";
+  function sombre(){ var t = document.documentElement.dataset.theme; return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  function basculer(){ var v = sombre() ? "light" : "dark"; document.documentElement.dataset.theme = v; try{ localStorage.setItem(CLE, v); }catch(e){} }
+
+  /* ===================== Les carnets ===================== */
+  var CARNETS = {
+    travailler: { titre:"Points to work on", sub:"What keeps coming back. Not a list of everything you do not know: only what slipped twice.", html:
+      '<div class="card" data-cle="signe"><h3>The sign when a term changes sides</h3><p class="date">Seen on 17 Sept — back on Tuesday 6 Oct (3 times)<span data-si="soir" hidden> — tonight: once, then right</span></p><ul class="ul"><li>Moving a term to the other side of the equals sign <b>without changing its sign</b>.</li><li>Dividing by a negative number <b>without flipping the inequality</b>.</li></ul><div class="act"><button class="btn primary sm" data-demo="revision">Revise this</button></div></div>'+
+      '<div class="card"><h3>Read the instructions to the end</h3><p class="date">Seen on 15 Sept in economics — met since 1 Oct</p><ul class="ul"><li>Two questions answered out of three: the third was on the back of the page.</li></ul></div>'+
+      '<div class="ok" style="margin-bottom:18px"><b>Friday:</b> the test covers inequalities and derivatives. Derivatives are solid, we do not go back to them. Signs, yes.</div>' },
+    forts: { titre:"Strengths", sub:"What you do well. It is half of your memory, and it is what feeds your guidance.", html:
+      '<div class="card"><h3>Reading a chart and making it speak</h3><ul class="ul"><li>In economics, you describe a curve <b>then</b> draw a conclusion from it — not just a description.</li><li>You spot a missing unit or a truncated scale on a chart.</li></ul></div>'+
+      '<div class="card" style="margin-bottom:18px"><h3>Percentages and rates</h3><ul class="ul"><li>Rate of change, multiplier: no mistake since September — 6 exercises right out of 6.</li></ul></div>' },
+    methodes: { titre:"Methods that work", sub:"Written by you and by the app, session by session. It saves starting from scratch every time.", html:
+      '<div class="card"><h3>Start from a concrete example, then the formula</h3><p class="date">Noted on 24 Sept</p><ul class="ul"><li>The derivative sank in through a scooter\'s speed, not through the definition.</li></ul></div>'+
+      '<div class="card" data-cle="rouge"><h3>Write the step where it breaks in red</h3><p class="date">Noted on Tuesday 6 Oct</p><ul class="ul"><li>The change of sign, on its own line, every time.</li></ul></div>'+
+      '<div class="card"><h3>Draw a diagram before calculating</h3><p class="date">Noted on 2 Oct, in economics</p><ul class="ul"><li>A two-column table before the first line of calculation.</li></ul></div>'+
+      '<div class="card" style="margin-bottom:18px"><h3>Recite out loud before a test</h3><p class="date">Noted on 18 Sept</p><ul class="ul"><li>Revision cards reread in silence do not stick with you. Said out loud, they do.</li></ul></div>' },
+    idees: { titre:"My ideas and wishes", sub:"Everything you said in passing that nobody ever writes down. Your guidance starts from here.", html:
+      '<div class="card" style="margin-bottom:18px"><h3>What you said, and when</h3><ul class="ul"><li><b>10 Sept</b> — “I like it when a number explains something about people”.</li><li><b>24 Sept</b> — you would like to understand how an insurer sets its prices.</li><li><b>1 Oct</b> — you do not want a job “where you never see anyone”.</li><li><b>Tuesday 6 Oct</b> — you asked what maths would be useful for.</li></ul></div>' },
+    questions: { titre:"Questions for my teachers", sub:"Prepared during the sessions, to ask in class. The app is not there to replace the teacher: it prepares the question.", html:
+      '<div class="card"><div class="row between"><h3>Thursday, to Ms Martin (maths)</h3><span class="status acc">2 ready</span></div><ul class="ul"><li>“In Friday\'s test, do I need to justify every change of sign, or just write the result?”</li><li>“On Q4 of test no. 2, would I have got the marks if I had kept my method but justified the step?”</li></ul><p class="tiny" style="margin-top:8px">The first was prepared on Wednesday evening, because the test is on Friday and the sign mistake came back on Tuesday. The second, on Tuesday, going back over the paper.</p></div>'+
+      '<div class="card"><h3>Already asked</h3><ul class="ul"><li><b>2 Oct</b> — “With an inequality, can we multiply both sides by −1 to get out of it?”</li><li><b>25 Sept</b> — “Will we cover conditional probability before the specialist final exam?”</li><li><b>18 Sept</b> — “Why does the direction change when you divide by a negative?”</li></ul></div>'+
+      '<div class="avert" style="margin-bottom:18px">These questions do not go anywhere on their own: you ask them, in class. The app prepares the question, it does not replace the teacher.</div>' },
+    eco: { titre:"Economics", sub:"One small lesson a week, in three minutes. Not a course: short cards, a worked example, a source.", html:
+      '<div class="card" data-cle="eco"><div class="row between"><h3>The average price when you buy a little every month</h3><span class="chip">week 1</span></div><p>Paying the same amount on a fixed date means buying more units when the price is low and fewer when it is high. The average price paid ends up lower than the average of the quoted prices. It is arithmetic, not a magic recipe.</p><div class="calc">Three months, €50 each time.\nA unit is worth €100, then €50, then €100.\n0.5 + 1 + 0.5 = 2 units for €150\n→ €75 a unit, against €83.33\n  as the average quoted price.\nIf the unit ends at €50: 2 units\n  are worth €100, for €150 paid in.</div><p class="tiny">An arithmetic example, checkable by hand. No return is promised: the price of a unit can also fall and stay low.</p></div>'+
+      '<div class="avert"><b>Financial education, not investment advice.</b> The app will explain how a mechanism works. It will not recommend any product, any share, any platform.</div>'+
+      '<div class="card flat" style="margin-bottom:18px"><h3>The next cards</h3><p class="date">Written one by one, every figure sourced and dated before it enters the app</p><div class="ligne-avenir"><span>Compound interest</span><span>Inflation</span><span>The Livret A (a French savings account)</span><span>How a tax works</span><span>Where does public money go?</span><span>Public debt</span><span>The trade balance</span></div><p class="tiny" style="margin-top:10px">“Where does public money go?” will show how State spending is split according to the voted budget (official budget, statistics-office and audit-court sources), with no comment and no chosen comparison. No political or partisan content in the app.</p></div>' }
+  };
+  var ICONES = { travailler:'<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>', forts:'<path d="M5 13.5 9.5 18 19 6.5"/>', methodes:'<path d="M4 6h16M4 12h16M4 18h9"/>', idees:'<path d="M9.5 18h5M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"/>', questions:'<path d="M21 12a8.5 8.5 0 0 1-12.2 7.7L3.5 21l1.3-5.3A8.5 8.5 0 1 1 21 12z"/>', orientation:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 10 10l-1.5 5.5L14 14z"/>', eco:'<path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/>' };
+  var LISTE = [["travailler","Points to work on","What keeps coming back. Only what slipped twice.",2,"carnet-travailler"],["forts","Strengths","What you do well.",2,"carnet-forts"],["methodes","Methods that work","Written as sessions go by.",4,"carnet-methodes"],["idees","My ideas and wishes","Said in passing, dated.",4,"carnet-idees"],["questions","Questions for my teachers","3 asked, 2 ready.",5,"carnet-questions"],["orientation","My guidance","Leads, never a decision.",3,"orientation"],["eco","Economics","One card a week.",1,"carnet-eco"]];
+  var liste = $("#liste-carnets");
+  LISTE.forEach(function(c){
+    var b = document.createElement("button"); b.className = "item"; b.type = "button"; b.dataset.go = c[4]; b.dataset.carnet = c[0];
+    b.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONES[c[0]]+'</svg></span><span class="grow"><span class="name">'+c[1]+'</span><span class="meta"><span class="maj-txt">Updated · </span>'+c[2]+'</span></span><span class="g">'+c[3]+'</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    liste.appendChild(b);
+  });
+
+  /* La visite en huit points : une seule source (la présentation), recopiée dans l'onglet Plus,
+     parce que sur téléphone la présentation n'est pas affichée. */
+  $$(".pitch .tour li").forEach(function(li){
+    var bt = li.querySelector("button"), corps = li.lastElementChild.cloneNode(true), titre = corps.querySelector("b");
+    var b = document.createElement("button"); b.className = "item"; b.type = "button";
+    if(bt.dataset.demo) b.dataset.demo = bt.dataset.demo; else b.dataset.go = bt.dataset.go;
+    var nom = titre.textContent.replace(/\.$/, ""); titre.remove(); corps.querySelector("button").remove();
+    b.innerHTML = '<span class="ic num" aria-hidden="true">'+esc(li.querySelector(".n").textContent)+'</span><span class="grow"><span class="name">'+esc(nom)+'</span><span class="meta">'+esc(corps.textContent.trim())+'</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    $("#tour-app").appendChild(b);
+  });
+
+  /* ===================== Ce que la démo vient de mettre à jour =====================
+     Quatre familles de marques, chacune rangée par démo, pour qu'en rejouer une n'efface pas l'autre :
+     cle = une carte précise · carnet = une ligne de la liste · fait = une phrase ajoutée · tab = la pastille d'un onglet */
+  var MARQUES = { cle:{}, carnet:{}, fait:{}, tab:{} };
+  function marque(type, k, nom){ (MARQUES[type][k] = MARQUES[type][k] || {})[nom] = true; }
+  function demarque(type, k, nom){ if(MARQUES[type][k]) delete MARQUES[type][k][nom]; }
+  function estMarque(type, k){ var m = MARQUES[type][k]; return !!m && Object.keys(m).length > 0; }
+  function rafraichir(){
+    $$("#liste-carnets .item").forEach(function(b){ b.classList.toggle("frais", estMarque("carnet", b.dataset.carnet)); });
+    $$("#tabs .badge").forEach(function(b){ b.classList.toggle("on", estMarque("tab", b.id.slice(2))); });
+  }
+  function marquer(racine){
+    $$("[data-cle]", racine).forEach(function(c){
+      var deja = c.querySelector(":scope > .vient"), oui = estMarque("cle", c.dataset.cle);
+      if(oui && !deja){ var n = document.createElement("p"); n.className = "vient"; n.textContent = "Updated during the demo"; c.insertBefore(n, c.firstChild); }
+      if(!oui && deja) deja.remove();
+    });
+    $$("[data-si]", racine).forEach(function(s){ s.hidden = !estMarque("fait", s.dataset.si); });
+  }
+
+  /* ===================== Navigation ===================== */
+  var VUES = ["home","progres","carnets","carnet","orientation","plus"];
+  /* les anciens noms d'onglet de la v1 restent valables (?onglet=eco, ?onglet=methodes…) */
+  var ALIAS = { travailler:"carnet-travailler", forts:"carnet-forts", methodes:"carnet-methodes", idees:"carnet-idees", questions:"carnet-questions", eco:"carnet-eco", chat:"home", accueil:"home" };
+  var ANCRES = { "progres-objectifs":["progres","#progres-objectifs"], "plus-visite":["plus","#plus-visite"], "plus-documents":["plus","#plus-documents"] };
+  function go(nom){
+    nom = String(nom || "home");
+    if(possede(ALIAS, nom)) nom = ALIAS[nom];
+    var vue = nom, carnet = null, ancre = null;
+    if(possede(ANCRES, nom)){ vue = ANCRES[nom][0]; ancre = ANCRES[nom][1]; }
+    else if(nom.indexOf("carnet-") === 0){ carnet = nom.slice(7); vue = "carnet"; }
+    else if(nom.indexOf("progres-") === 0 && (nom.slice(8) === "toutes" || possede(MATIERES, nom.slice(8)))){ choisirMatiere(nom.slice(8)); vue = "progres"; }
+    if(VUES.indexOf(vue) < 0 || (vue === "carnet" && !possede(CARNETS, carnet || ""))){ if(nom !== "home") go("home"); return; }
+    VUES.forEach(function(v){ $("#v-"+v).hidden = (v !== vue); });
+    if(carnet){
+      $("#carnet-titre").textContent = CARNETS[carnet].titre;
+      $("#carnet-corps").innerHTML = '<p class="chapo">'+CARNETS[carnet].sub+'</p>'+CARNETS[carnet].html;
+      marquer($("#carnet-corps")); MARQUES.carnet[carnet] = {};
+    }
+    if(vue === "orientation"){
+      marquer($("#v-orientation")); MARQUES.carnet.orientation = {};
+      /* les niveaux se remplissent à l'ouverture, comme les barres de la v1 */
+      var nv = $("#v-orientation .niveaux"); nv.classList.remove("anim"); void nv.offsetWidth; nv.classList.add("anim");
+    }
+    var tab = vue === "carnet" ? "carnets" : vue;
+    MARQUES.tab[tab] = {};
+    rafraichir();
+    $$("#tabs button").forEach(function(b){ b.setAttribute("aria-current", b.dataset.go === tab ? "page" : "false"); });
+    /* changement de vue : saut immédiat, jamais un défilement doux depuis l'ancienne position */
+    screen.style.scrollBehavior = "auto";
+    var a = ancre ? $(ancre) : null;
+    screen.scrollTop = a ? a.offsetTop - 46 : 0;
+    screen.style.scrollBehavior = "";
+  }
+  document.addEventListener("click", function(e){
+    if(e.target.closest(".js-theme")){ basculer(); return; }
+    var x;
+    if((x = e.target.closest("[data-matiere]"))){ choisirMatiere(x.dataset.matiere); screen.style.scrollBehavior = "auto"; screen.scrollTop = 0; screen.style.scrollBehavior = ""; return; }
+    if(e.target.closest("#obj-ouvrir")){ formulaireObjectif(true); return; }
+    if(e.target.closest("#obj-annuler")){ formulaireObjectif(false); return; }
+    if((x = e.target.closest("[data-idee]"))){ $("#obj-texte").value = x.dataset.idee; $("#obj-texte").focus(); return; }
+    if((x = e.target.closest("[data-retirer]"))){
+      var n = Number(x.dataset.retirer);
+      if(/^\d+$/.test(x.dataset.retirer) && n < objectifs.length){ objectifs.splice(n, 1); garderObjectifs(); rendreObjectifs(); dire("Goal removed"); }
+      return;
+    }
+    var b = e.target.closest("[data-demo],[data-go]"); if(!b) return;
+    if(b.dataset.demo){ go("home"); jouer(b.dataset.demo); return; }
+    go(b.dataset.go);
+  });
+
+  /* ===================== Les démos ===================== */
+  var fil = $("#fil"), enCours = false, posted = {};
+  /* la copie : 8 questions à 2,5 pt, Q4 et Q7 fausses → 15/20. Q4 = transposition, Q7 = division par un négatif. */
+  var COPIE = '<div class="copie"><div class="ent"><span>Test no. 2 — maths</span><span>Year 12</span></div>'+
+    '<div class="q"><em>Q1</em><span>f(x) = 3x − 2 … ✓</span></div><div class="q"><em>Q2</em><span>g(x) = −2x + 5 … ✓</span></div><div class="q"><em>Q3</em><span>… ✓</span></div>'+
+    '<div class="q"><em>Q4</em><span class="ko">3x − 2 = 7 → 3x = 5 → x = 5/3 ✗</span></div><div class="lg"></div>'+
+    '<div class="q"><em>Q5</em><span>… ✓</span></div><div class="q"><em>Q6</em><span>… ✓</span></div><div class="q"><em>Q7</em><span class="ko">−2x &lt; 6 → x &lt; −3 ✗</span></div><div class="q"><em>Q8</em><span>… ✓</span></div>'+
+    '<div class="marge">15/20 — watch the signs!</div><div class="lu">Paper drawn for the mockup — never a real pupil\'s</div></div>';
+  var SCRIPTS = {
+    copie: { jour:"Tuesday 6 October", avant:true, etapes:[
+      { t:900, qui:"toi", html: COPIE + '<p style="margin-top:8px">My maths test. 15, but I don\'t understand what I got wrong.</p>' },
+      { t:1500, pense:1300, qui:"ia", html:
+        '<p>I am only looking at the two wrong questions — the rest is right, we will not go back to it.</p>'+
+        '<p><strong>Q4:</strong> you moved the <span class="sign">−2</span> to the right without changing its sign.</p>'+
+        '<div class="calc">3x − 2 = 7\n3x = 7 <span class="sign">+</span> 2 = 9   ← the sign changes\nx = 3</div>'+
+        '<p><strong>Q7:</strong> you divided by <span class="sign">−2</span> without flipping the inequality.</p>'+
+        '<div class="calc">−2x &lt; 6\nx <span class="sign">&gt;</span> −3   ← the direction reverses</div>'+
+        '<p>Two different mechanisms, one single blind spot: <strong>the sign, at the moment the term changes place.</strong></p>' },
+      { t:1300, maj:["carnets"], carnet:"travailler", cle:"signe", texte:"Points to work on — updated" },
+      { t:2000, pense:1000, qui:"ia", html:
+        '<div class="rappel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><div>On <b>24 September</b>, we saw that you remember when we start from a <b>concrete example before the formula</b> — that is how derivatives sank in. For signs, the same: first €7 of debt, then the rule. And we write <b>the step that breaks in red</b>, on its own line.</div></div>' },
+      { t:1300, maj:["carnets"], carnet:"methodes", cle:"rouge", texte:"Methods — noted: write the step in red" },
+      { t:1100, qui:"toi", html:'<p>Ok. But what are maths actually useful for, for me?</p>' },
+      { t:1600, pense:1300, qui:"ia", html:
+        '<p>Do you remember the lead from 24 September? You wanted to understand <strong>how an insurer sets its prices</strong>. It is a job: pricing, actuarial work. Statistics applied to risk.</p>'+
+        '<p>You already have half of what it takes: you read a chart and draw a conclusion from it. What you are missing is exactly what we just saw — <strong>clean algebra</strong>. The three leads and the courses that lead to them are in <strong>My guidance</strong>: you choose.</p>' },
+      { t:1300, maj:["orientation","carnets"], carnet:"orientation", cle:"orientation", texte:"My guidance — updated" },
+      { t:1300, qui:"ia", html:
+        '<p>And this week\'s <strong>Economics</strong> card is waiting for you, the very first: three minutes on the average price when you buy a little every month. It is about percentages — your strength.</p>' },
+      { t:1200, maj:["carnets"], carnet:"eco", cle:"eco", texte:"Economics — new card of the week" }
+    ]},
+    revision: { jour:null, avant:false, etapes:[
+      { t:1300, qui:"ia", html:
+        '<p>Test on Friday, on inequalities. On Tuesday, <strong>three sign mistakes</strong> — two in the test, one in the exercise redone afterwards — against five on 17 September. It is going down, shall we finish the job?</p>'+
+        '<p>Did Ms Martin give you an exercise from the textbook? If so, photograph it or tell me which one.</p>' },
+      { t:1200, qui:"toi", html:'<p>Number 12 page 112. I did a): −3x + 4 &lt; 10, I get x &lt; −2.</p>' },
+      { t:1700, pense:1200, qui:"ia", html:
+        '<div class="livre"><b>Exercise 12 a), p. 112</b> — chosen by Ms Martin. The answer key is at the back of the book, page 318.</div>'+
+        '<p>The answer key says <strong>x &gt; −2</strong>. You disagree with the book: let us find the line where it diverges.</p>'+
+        '<div class="calc">−3x + 4 &lt; 10\n−3x &lt; 6\nx <span class="sign">?</span> −2   ← we divide by −3</div>'+
+        '<p>You divided by <span class="sign">−3</span> without flipping the direction. Redo the last line <strong>in red</strong> — Tuesday\'s method — and tell me what you get.</p>' },
+      { t:1200, qui:"toi", html:'<p>x &gt; −2. Ok I see, it is the sign again.</p>' },
+      { t:1500, pense:900, qui:"ia", html:
+        '<p>Yes — and you saw it on your own as soon as you reread the line. I am noting it: <strong>one mistake, then right.</strong></p>'+
+        '<p>Parts b) and c) tomorrow evening. Three more right, and all that will be left is the test without the mistake.</p>' },
+      { t:1400, maj:["progres","carnets"], carnet:"travailler", cle:"signe", fait:"soir", action:"courbe", texte:"Progress — 7 Oct: one mistake, then right" }
+    ]}
+  };
+  function el(html, cls){ var d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; }
+  /* le fil suit le dernier message : on cale le bas de la cible juste au-dessus de la barre de saisie */
+  var sansAnim = false;
+  /* défilement doux, sauf en capture ou quand l'onglet est en arrière-plan : un défilement animé n'y avance pas */
+  function defiler(d){
+    var brut = sansAnim || document.hidden;
+    if(brut) screen.style.scrollBehavior = "auto";
+    screen.scrollTop += d;
+    if(brut) screen.style.scrollBehavior = "";
+  }
+  function suivre(cible){
+    if($("#v-home").hidden || !cible) return;
+    var s = $(".saisie").getBoundingClientRect(), c = cible.getBoundingClientRect(), d = c.bottom - s.top + 10;
+    if(d > 0 || c.top < screen.getBoundingClientRect().top + 46) defiler(d);
+  }
+  function dire(t, dejaDansLeFil){
+    toast.textContent = t;
+    /* quand la même phrase vient d'être écrite dans le fil, un lecteur d'écran ne doit pas l'entendre deux fois */
+    if(dejaDansLeFil) toast.setAttribute("aria-hidden", "true"); else toast.removeAttribute("aria-hidden");
+    toast.style.bottom = ($("#tabs").offsetHeight + ($("#v-home").hidden ? 0 : $(".saisie").offsetHeight) + 10) + "px";
+    toast.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(function(){ toast.classList.remove("on"); }, 2000);
+  }
+  function ajouterPointCourbe(){
+    if(SIGNES.length === 6) return;
+    /* le nouveau point se voit dès qu'on ouvre Progrès : la matière passe sur les maths */
+    SIGNES.push({d:"7 Oct", v:1}); choisirMatiere("maths");
+    $("#faits").appendChild(el('<b>1</b><span>tonight, in revision</span>', "fait neuf"));
+  }
+  /* rejouer : on retire tout ce que cette démo avait écrit, dans le fil comme dans les carnets */
+  function reinit(nom){
+    if(posted[nom]) posted[nom].forEach(function(n){ n.remove(); });
+    posted[nom] = [];
+    SCRIPTS[nom].etapes.forEach(function(p){
+      if(p.cle) demarque("cle", p.cle, nom);
+      if(p.carnet) demarque("carnet", p.carnet, nom);
+      if(p.fait) demarque("fait", p.fait, nom);
+      (p.maj || []).forEach(function(t){ demarque("tab", t, nom); });
+    });
+    if(nom === "revision"){ SIGNES.length = 5; dessinerCourbe(); var f = $("#faits .fait.neuf"); if(f) f.remove(); }
+    rafraichir();
+  }
+  function jouer(nom, instant){
+    if(!possede(SCRIPTS, nom)) return;
+    if(enCours){ dire("A demo is already running"); return; }
+    var S = SCRIPTS[nom];
+    reinit(nom);
+    if(nom === "copie") $$(".lancer-l").forEach(function(l){ l.textContent = "Replay the demo"; });
+    var repere = $("#aujourdhui"), dernier = null;
+    var insere = function(node){ if(S.avant) fil.insertBefore(node, repere); else fil.appendChild(node); posted[nom].push(node); dernier = node; };
+    /* une démo rejouée « avant aujourd'hui » se suit par le repère du jour ; les autres par leur dernier message */
+    var suis = function(){ suivre(S.avant ? repere : dernier); };
+    sansAnim = !!instant;
+    if(S.jour) insere(el(S.jour, "jour"));
+    enCours = true; var i = 0;
+    function apres(ms){ if(instant) suite(); else setTimeout(suite, ms); }
+    function suite(){
+      if(i >= S.etapes.length){ enCours = false; suis(); sansAnim = false; return; }
+      var p = S.etapes[i++];
+      if(p.maj){
+        insere(el('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9 17l10.5-10.5"/></svg><span>'+p.texte+'</span>', "maj")); suis();
+        p.maj.forEach(function(t){ marque("tab", t, nom); });
+        if(p.cle) marque("cle", p.cle, nom);
+        if(p.carnet) marque("carnet", p.carnet, nom);
+        if(p.fait) marque("fait", p.fait, nom);
+        if(p.action === "courbe") ajouterPointCourbe();
+        rafraichir();
+        if(!instant) dire(p.texte, true);
+        return apres(p.t);
+      }
+      function pose(){ insere(el('<span class="qui">'+(p.qui === "toi" ? "Inès" : "Ardoz (AI)")+'</span><div class="bulle">'+p.html+'</div>', "msg "+p.qui)); suis(); apres(p.t); }
+      if(p.pense && !instant){
+        var pt = el('<span class="qui">Ardoz (AI)</span><div class="bulle points" aria-hidden="true"><i></i><i></i><i></i></div>', "msg ia"); insere(pt); suis();
+        setTimeout(function(){ pt.remove(); posted[nom] = posted[nom].filter(function(n){ return n !== pt; }); pose(); }, p.pense);
+      } else pose();
+    }
+    suite();
+  }
+  /* cadre une capture sur un moment précis de la conversation (?cap=memoire, ?cap=.calc…) */
+  function cadrer(sel){
+    var c = null; try{ c = fil.querySelector(sel === "memoire" ? ".rappel" : sel); }catch(e){}
+    if(!c) return;
+    sansAnim = true; defiler(c.getBoundingClientRect().top - screen.getBoundingClientRect().top - 60); sansAnim = false;
+  }
+
+  /* ===================== Entrées par l'URL : captures, et liens partagés du temps de la v1 =====================
+     ?jouer=1     la démo de la copie écrite d'un coup, sans animation   (?jouer=tout : les deux démos)
+     ?cap=…       avec ?jouer : cadre sur un moment (memoire, ou un sélecteur CSS du fil)
+     ?demo=…      joue une démo animée au chargement (copie, revision)
+     ?onglet=…    ouvre un écran : home, progres, progres-objectifs, carnets, carnet-…, orientation, plus,
+                  et les noms de la v1 : travailler, forts, methodes, idees, questions, eco
+     ?theme=…     dark ou light (lu dans l'en-tête de la page) */
+  var q = new URLSearchParams(location.search);
+  if(q.get("jouer")){
+    jouer("copie", true);
+    if(q.get("jouer") === "tout") jouer("revision", true);
+    if(q.get("cap")) cadrer(q.get("cap"));
+  }
+  if(q.get("onglet")) go(q.get("onglet"));
+  if(q.get("demo")) jouer(q.get("demo"));
+})();
+</script>
+</body>
+</html>
